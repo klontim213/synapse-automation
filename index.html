@@ -429,6 +429,16 @@ footer .logo b{color:var(--accent)}
 }
 .tg-fab:hover{transform:translate(-2px,-2px)}
 .tg-fab svg{width:24px;height:24px;fill:var(--ink)}
+.max-fab{
+  position:fixed;right:24px;bottom:90px;z-index:40;
+  width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);
+  background:linear-gradient(135deg,#2f7bff,#7b4dff);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:4px 4px 0 var(--ink);transition:transform .15s ease;
+}
+.max-fab:hover{transform:translate(-2px,-2px)}
+.max-fab svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.max-fab{bottom:86px}}
 
 /* ============ атмосфера ============ */
 .noise{
@@ -516,7 +526,6 @@ a,.legal,.modal-box,.modal-box p,footer p,.case p,.form-success p{overflow-wrap:
     </a>
     <span class="geo-tag">Волгоград</span>
     <nav class="nav" aria-label="Основная навигация">
-      <a href="https://synapse34-bot.timfarazi134.workers.dev/go/max" target="_blank" rel="noopener">MAX-бот</a>
       <a href="#services">Услуги</a>
       <a href="#calc">Цены</a>
       <a href="#demo">Демо ИИ</a>
@@ -532,7 +541,6 @@ a,.legal,.modal-box,.modal-box p,footer p,.case p,.form-success p{overflow-wrap:
 </header>
 
 <nav class="mobile-menu" id="mobile-menu" aria-label="Мобильная навигация">
-  <a href="https://synapse34-bot.timfarazi134.workers.dev/go/max" target="_blank" rel="noopener">MAX-бот</a>
       <a href="#services">Услуги</a>
   <a href="#calc">Цены</a>
   <a href="#demo">Демо ИИ</a>
@@ -869,10 +877,6 @@ a,.legal,.modal-box,.modal-box p,footer p,.case p,.form-success p{overflow-wrap:
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 6 10-6"/></svg>
             <span>timfarazi@mail.ru</span>
           </a>
-          <a href="https://wa.me/79050639669" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5 8.38 8.38 0 0 1 8.5 8.5z"/></svg>
-            <span>WhatsApp<span class="sub">дополнительный канал связи</span></span>
-          </a>
           <a href="#contact" id="addr-line">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
             <span>г. Волгоград · работаем по всей России онлайн</span>
@@ -926,7 +930,6 @@ a,.legal,.modal-box,.modal-box p,footer p,.case p,.form-success p{overflow-wrap:
     </a>
     <span class="copy">© <span id="year">2026</span> Синапс34 · г. Волгоград · +7 (905) 063-96-69 · timfarazi@mail.ru</span>
     <nav class="nav" aria-label="Навигация в подвале">
-      <a href="https://synapse34-bot.timfarazi134.workers.dev/go/max" target="_blank" rel="noopener">MAX-бот</a>
       <a href="#services">Услуги</a>
       <a href="#calc">Цены</a>
       <a href="#contact">Контакты</a>
@@ -966,6 +969,9 @@ a,.legal,.modal-box,.modal-box p,footer p,.case p,.form-success p{overflow-wrap:
 
 <a class="to-top" id="to-top" href="#top" aria-label="Наверх">
   <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</a>
+<a class="max-fab" href="https://synapse34-bot.timfarazi134.workers.dev/go/max" target="_blank" rel="noopener" aria-label="Написать в MAX">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg>
 </a>
 <a class="tg-fab" href="https://t.me/synaps34_bot?start=site_fab" target="_blank" rel="noopener" aria-label="Написать в Telegram">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.94 2a10 10 0 0 0-8.5 15.26L2 22l4.86-1.4A10 10 0 1 0 11.94 2zm5.8 6.8-1.97 9.3c-.15.65-.53.8-1.07.5l-2.66-1.96-1.28 1.24c-.14.14-.26.26-.53.26l.19-2.7 4.9-4.43c.21-.19-.05-.29-.33-.1l-6.05 3.8-2.6-.82c-.57-.18-.58-.57.12-.84l10.15-3.9c.47-.18.89.2.75.65z"/></svg>
