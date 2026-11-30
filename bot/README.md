@@ -1,39 +1,51 @@
-# Бот приёма заявок Синапс34
+# Бот Синапс34: клиенты + заявки + учёт переходов
 
-Код в этой папке принимает заявки из формы на сайте (POST JSON) и пересылает их в личный Telegram Тимура через Telegram Bot API.
+Полноценный бот, который работает в паре с сайтом.
+
+## Что умеет
+
+**Для клиентов (Telegram):**
+- Приветственное меню с кнопками: услуги, цены, сроки, заявка, сайт, звонок.
+- «Оставить заявку» — клиент описывает задачу одним сообщением, оно мгновенно приходит Тимуру.
+- Ответы на типовые вопросы по кнопкам, свободный ввод подсказывает меню.
+
+**Для Тимура:**
+- Мгновенная пересылка всех заявок (с сайта и из Telegram) одним красивым сообщением.
+- Команда **/stats** — статистика: сколько человек перешло в бота из каждого источника сайта и список последних заявок.
+
+**Учёт переходов:** ссылки на бота с сайта содержат метки (`site_fab`, `site_contact`, `site_form`), по ним считается, откуда пришли клиенты.
 
 ## Архитектура
 
 ```
-Сайт (форма) → POST JSON → Cloudflare Worker (этот код) → Telegram Bot API → чат Тимура
+Форма сайта ──POST──┐
+Клиент в TG ──/tg───┤→ Cloudflare Worker (worker.js) ──→ Telegram Bot API ──→ чат Тимура
+                     └──→ Cloudflare KV (переходы, заявки, состояния)
 ```
 
-Хостинг — [Cloudflare Workers](https://workers.cloudflare.com): бесплатно, без сервера, работает 24/7. Секреты (токен и chat_id) хранятся в зашифрованных переменных воркера и в код не попадают.
+Хостинг — [Cloudflare Workers](https://workers.cloudflare.com) (бесплатно, 24/7). Токен, chat_id и данные не попадают в код — они в зашифрованных секретах и KV.
 
-## Запуск за 10 минут
+## Запуск
 
-1. **Создайте бота.** В Telegram откройте [@BotFather](https://t.me/BotFather) → `/newbot` → придумайте имя и username (например, `synapse34_bot`). Сохраните токен вида `123456:ABC-DEF...`.
-2. **Узнайте свой chat_id.** Напишите новому боту любое сообщение, затем откройте в браузере:
-   `https://api.telegram.org/bot<ТОКЕН>/getUpdates` — найдите `"chat":{"id":123456789}`.
-3. **Разверните воркер** (вариант без консоли):
-   - Откройте [workers.cloudflare.com](https://workers.cloudflare.com) → **Create Worker** → Deploy.
-   - В редакторе замените код на содержимое `worker.js` из этой папки → **Deploy**.
-   - **Settings → Variables and Secrets → Add secret**: `BOT_TOKEN` = токен из шага 1, `CHAT_ID` = id из шага 2.
-   - Скопируйте URL воркера вида `https://synapse34-bot.<ваш-субдомен>.workers.dev`.
-4. **Подключите к сайту.** В файле `src/main.js` сайта заполните константу:
-   ```js
-   const WEBHOOK_URL = "https://synapse34-bot.<ваш-субдомин>.workers.dev";
+1. **Бот.** @BotFather → `/newbot` → сохраните токен `123456:ABC-...`.
+2. **Ваш chat_id.** Напишите боту, затем откройте `https://api.telegram.org/bot<ТОКЕН>/getUpdates` — поле `chat.id`.
+3. **Worker.** [workers.cloudflare.com](https://workers.cloudflare.com) → Create Worker → вставьте код `worker.js` → Deploy.
+4. **Секреты.** Settings → Variables and Secrets → Add secret:
+   - `BOT_TOKEN` — токен из шага 1
+   - `ADMIN_CHAT_ID` — ваш chat_id из шага 2
+5. **KV-хранилище.** Workers → KV → Create namespace (имя любое, например `SYNAPSE`) → в настройках воркера Add binding: variable name **`SYNAPSE_KV`** → сохранить → redeploy.
+6. **Вебхук.** Откройте в браузере:
    ```
-   и опубликуйте изменение на GitHub Pages.
+   https://api.telegram.org/bot<ТОКЕН>/setWebhook?url=https://<ВАШ-ВОРКЕР>.workers.dev/tg
+   ```
+7. **Сайт.** В `src/main.js` сайта пропишите:
+   ```js
+   const WEBHOOK_URL = "https://<ВАШ-ВОРКЕР>.workers.dev";
+   ```
+   и опубликуйте на GitHub Pages.
 
-После этого заявки из формы будут приходить вам в Telegram мгновенно, а посетителю на сайте показывается «Заявка принята». Кнопка «Дублировать в Telegram» продолжит работать как запасной канал.
+## Проверка
 
-## Быстрая проверка
-
-```bash
-curl -X POST https://<URL-воркера> \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Тест","contact":"+7 900 000-00-00","message":"Проверка связи с ботом"}'
-```
-
-Ожидается `{"ok":true}` и сообщение в Telegram.
+- Откройте сайт, нажмите плавающую кнопку Telegram → в боте появится меню, переход засчитается.
+- Отправьте заявку через форму → придёт вам в Telegram, появится в `/stats`.
+- Команда `/stats` в боте покажет: `site_fab: N, site_contact: N, site_form: N` и последние заявки.
