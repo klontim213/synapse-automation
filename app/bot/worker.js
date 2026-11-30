@@ -250,7 +250,68 @@ async function tg(env, method, payload) {
   return res.json();
 }
 
+/* ================= MAX (МАКС) Bot API =================
+ * Внутренний идентификатор пользователя MAX: "max:" + user_id.
+ * Все сценарии общие с Telegram — sendMessage/answer маршрутизируют по префиксу.
+ * API: https://platform-api.max.ru (сертификат доверенный), токен — в MAX_BOT_TOKEN.
+ */
+
+const MAX_BASE = (env) => env.MAX_API_BASE || "https://platform-api.max.ru";
+
+function isMaxId(chatId) {
+  return String(chatId).startsWith("max:");
+}
+
+// конвертация Telegram-клавиатуры в attachment inline_keyboard MAX
+function tgKeyboardToMax(extra) {
+  const rows = extra && extra.reply_markup && extra.reply_markup.inline_keyboard;
+  if (!rows || !rows.length) return null;
+  const buttons = rows
+    .map((row) =>
+      row
+        .map((b) => {
+          if (b.callback_data) return { type: "callback", text: b.text, payload: String(b.callback_data) };
+          if (b.url) return { type: "link", text: b.text, url: b.url };
+          if (b.web_app && b.web_app.url) return { type: "open_app", text: b.text, url: b.web_app.url };
+          return null;
+        })
+        .filter(Boolean)
+    )
+    .filter((r) => r.length);
+  if (!buttons.length) return null;
+  return [{ type: "inline_keyboard", payload: { buttons } }];
+}
+
+async function maxApi(env, method, path, body) {
+  const res = await fetch(`${MAX_BASE(env)}${path}`, {
+    method,
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: env.MAX_BOT_TOKEN,
+    },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok || (data && data.success === false)) {
+    console.error(`MAX API ${method} ${path} failed:`, res.status, JSON.stringify(data).slice(0, 300));
+  }
+  return data;
+}
+
+async function maxSend(env, chatId, text, extra = {}) {
+  const userId = String(chatId).slice(4); // убрать "max:"
+  const body = {
+    text: String(text).slice(0, 3900),
+    format: "html",
+    notify: true,
+  };
+  const kb = tgKeyboardToMax(extra);
+  if (kb) body.attachments = kb;
+  return maxApi(env, "POST", `/messages?user_id=${encodeURIComponent(userId)}`, body);
+}
+
 async function sendMessage(env, chatId, text, extra = {}) {
+  if (isMaxId(chatId)) return maxSend(env, chatId, text, extra);
   const r = await tg(env, "sendMessage", {
     chat_id: chatId,
     text,
@@ -263,6 +324,12 @@ async function sendMessage(env, chatId, text, extra = {}) {
 }
 
 async function answer(env, cq, text, extra = {}) {
+  if (isMaxId(cq.message.chat.id)) {
+    // подтверждение нажатия кнопки в MAX
+    if (cq.id) await maxApi(env, "POST", `/answers?callback_id=${encodeURIComponent(cq.id)}`, {});
+    if (text) return maxSend(env, cq.message.chat.id, text, extra);
+    return null;
+  }
   await tg(env, "answerCallbackQuery", { callback_query_id: cq.id });
   if (text) return sendMessage(env, cq.message.chat.id, text, extra);
   return null;
@@ -517,6 +584,7 @@ async function cmdStats(env, chatId) {
     site_form: "Кнопка «Дублировать в Telegram»",
     direct: "Прямой переход",
     telegram: "Заявка из Telegram",
+    max: "Переход из MAX",
     site_form_lead: "Форма на сайте",
     miniapp: "Мини-приложение",
   };
@@ -617,8 +685,8 @@ async function handleCallback(env, cq) {
   // смена статуса заявки (админ)
   if (data.startsWith("st:")) {
     const [, status, leadId] = data.split(":");
-    if (!isAdmin) return tg(env, "answerCallbackQuery", { callback_query_id: cq.id });
-    await tg(env, "answerCallbackQuery", { callback_query_id: cq.id });
+    if (!isAdmin) return answer(env, cq);
+    await answer(env, cq);
     const r = await setLeadStatus(env, leadId, status, chatId);
     if (!r.ok) await sendMessage(env, chatId, "⚠️ Заявка не найдена (возможно, очищена).");
     return null;
@@ -626,7 +694,7 @@ async function handleCallback(env, cq) {
 
   // калькулятор
   if (data.startsWith("calc:")) {
-    await tg(env, "answerCallbackQuery", { callback_query_id: cq.id });
+    await answer(env, cq);
     const [, step, val] = data.split(":");
     if (step === "q2") {
       await setState(env, chatId, { calc: val });
@@ -640,7 +708,7 @@ async function handleCallback(env, cq) {
     return null;
   }
 
-  await tg(env, "answerCallbackQuery", { callback_query_id: cq.id });
+  await answer(env, cq);
 
   switch (data) {
     case "home":
@@ -762,6 +830,42 @@ async function handleTelegramUpdate(env, update) {
     if (update.callback_query) return handleCallback(env, update.callback_query);
   } catch (err) {
     console.error("update error:", err);
+  }
+  return null;
+}
+
+/* ================= входящие события MAX ================= */
+
+async function handleMaxUpdate(env, update) {
+  if (!env.MAX_BOT_TOKEN) {
+    console.error("MAX update без MAX_BOT_TOKEN — игнор");
+    return;
+  }
+  const chatId = "max:" + update.user_id;
+  const from = {
+    id: chatId,
+    first_name: (update.user && (update.user.first_name || update.user.name)) || "",
+    username: (update.user && update.user.username) || "",
+  };
+  const type = update.update_type;
+
+  if (type === "bot_started") {
+    return handleStart(env, { chat: { id: chatId }, from }, "max");
+  }
+  if (type === "message_created") {
+    const text = (update.message && update.message.body && update.message.body.text) || "";
+    const msg = { chat: { id: chatId }, from, text };
+    return handleText(env, msg);
+  }
+  if (type === "message_callback") {
+    const cb = update.callback || {};
+    const cq = {
+      id: cb.callback_id,
+      data: cb.payload || "",
+      from,
+      message: { chat: { id: chatId } },
+    };
+    return handleCallback(env, cq);
   }
   return null;
 }
@@ -925,6 +1029,19 @@ export default {
       const update = await request.json().catch(() => null);
       if (!update) return Response.json({ ok: false }, { status: 400 });
       await handleTelegramUpdate(env, update);
+      return Response.json({ ok: true });
+    }
+
+    if (url.pathname === "/max" && request.method === "POST") {
+      // Вебхук MAX. Всегда отвечаем 200 — иначе платформа отписывает бота.
+      const update = await request.json().catch(() => null);
+      if (update) {
+        try {
+          await handleMaxUpdate(env, update);
+        } catch (err) {
+          console.error("max update error:", err && err.message);
+        }
+      }
       return Response.json({ ok: true });
     }
 
