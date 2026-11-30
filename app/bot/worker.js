@@ -271,13 +271,14 @@ async function tg(env, method, payload) {
 /* ================= MAX (МАКС) Bot API =================
  * Внутренний идентификатор пользователя MAX: "max:" + user_id.
  * Все сценарии общие с Telegram — sendMessage/answer маршрутизируют по префиксу.
- * API: https://platform-api.max.ru (сертификат доверенный), токен — в MAX_BOT_TOKEN.
+ * API: https://platform-api2.max.ru, токен — в MAX_BOT_TOKEN.
  */
 
-const MAX_BASE = (env) => env.MAX_API_BASE || "https://platform-api.max.ru";
+const MAX_BASE = (env) => env.MAX_API_BASE || "https://platform-api2.max.ru";
+const MAX_BOT_USERNAME = "se15223537_bot";
 
 function isMaxId(chatId) {
-  return String(chatId).startsWith("max:");
+  return String(chatId).startsWith("max");
 }
 
 // конвертация Telegram-клавиатуры в attachment inline_keyboard MAX
@@ -290,7 +291,8 @@ function tgKeyboardToMax(extra) {
         .map((b) => {
           if (b.callback_data) return { type: "callback", text: b.text, payload: String(b.callback_data) };
           if (b.url) return { type: "link", text: b.text, url: b.url };
-          if (b.web_app && b.web_app.url) return { type: "open_app", text: b.text, url: b.web_app.url };
+          // в MAX open_app указывает на мини-приложение бота по его публичному имени
+          if (b.web_app && b.web_app.url) return { type: "open_app", text: b.text, web_app: MAX_BOT_USERNAME };
           return null;
         })
         .filter(Boolean)
@@ -1032,28 +1034,45 @@ async function handleMaxUpdate(env, update) {
     console.error("MAX update без MAX_BOT_TOKEN — игнор");
     return;
   }
-  const chatId = "max:" + update.user_id;
-  const from = {
-    id: chatId,
-    first_name: (update.user && (update.user.first_name || update.user.name)) || "",
-    username: (update.user && update.user.username) || "",
-  };
   const type = update.update_type;
 
+  // единый способ собрать профиль пользователя из разных типов событий
+  const pickUser = (u) => ({
+    id: u && (u.user_id || u.id),
+    first_name: (u && (u.first_name || u.name)) || "",
+    username: (u && u.username) || "",
+  });
+
   if (type === "bot_started") {
-    return handleStart(env, { chat: { id: chatId }, from }, "max");
+    const user = pickUser(update.user || { user_id: update.user_id, first_name: update.first_name, username: update.username });
+    if (!user.id) return null;
+    const chatId = "max:" + user.id;
+    return handleStart(env, { chat: { id: chatId }, from: user }, "max");
   }
+
   if (type === "message_created") {
-    const text = (update.message && update.message.body && update.message.body.text) || "";
-    const msg = { chat: { id: chatId }, from, text };
-    return handleText(env, msg);
+    const msg = update.message || {};
+    const sender = msg.sender || {};
+    if (sender.is_bot) return null; // свои же сообщения игнорируем
+    const user = pickUser(sender.id || sender.user_id ? sender : update.user || { user_id: update.user_id });
+    if (!user.id) return null;
+    const chatId = "max:" + user.id;
+    const text = (msg.body && msg.body.text) || "";
+    // в диалоге можно написать /start или /help текстом
+    if (text.startsWith("/start")) {
+      return handleStart(env, { chat: { id: chatId }, from: user }, "max");
+    }
+    return handleText(env, { chat: { id: chatId }, from: user, text });
   }
+
   if (type === "message_callback") {
     const cb = update.callback || {};
+    const user = pickUser(cb.user || update.user || {});
+    const chatId = "max:" + (user.id || update.user_id || "");
     const cq = {
       id: cb.callback_id,
       data: cb.payload || "",
-      from,
+      from: user.id ? user : { id: chatId, first_name: "", username: "" },
       message: { chat: { id: chatId } },
     };
     return handleCallback(env, cq);

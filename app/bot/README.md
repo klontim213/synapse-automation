@@ -11,7 +11,7 @@
 2. В Cloudflare Worker добавьте секрет `MAX_BOT_TOKEN` с этим токеном.
 3. Зарегистрируйте вебхук:
    ```
-   curl -X POST "https://platform-api.max.ru/subscriptions" \
+   curl -X POST "https://platform-api2.max.ru/subscriptions" \
      -H "Authorization: <ТОКЕН MAX>" -H "Content-Type: application/json" \
      -d '{"url": "https://synapse34-bot.timfarazi134.workers.dev/max",
           "update_types": ["bot_started", "message_created", "message_callback"]}'
@@ -32,7 +32,6 @@
 - **Заявка по шагам** — имя → контакт → задача; клиент получает номер заявки и может следить за статусом.
 - **«📋 Мои заявки»** — статусы: 🆕 новая → ⚙️ в работе → ✅ завершена; при смене статуса клиенту приходит уведомление.
 - Свободный ввод не «зависает»: бот вежливо возвращает к меню.
-- Команда **/help** — список всех возможностей.
 
 ## Для администратора
 
@@ -52,7 +51,6 @@
 ```
 Форма сайта ──POST──┐
 Клиент в TG ──/tg───┤→ Cloudflare Worker (worker.js) ──→ Telegram Bot API ──→ чат Тимура
-Клиент в MAX ──/max─┤      └──→ MAX Bot API (тот же код)
                      └──→ Cloudflare KV (переходы, заявки, клиенты, состояния)
 ```
 
