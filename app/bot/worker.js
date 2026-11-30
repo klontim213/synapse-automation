@@ -1,16 +1,17 @@
 /**
  * Синапс34 — полноценный бот-приложение:
  *   КЛИЕНТЫ: визуальное меню, услуги, кейсы, калькулятор, демо ИИ-ассистента,
- *            пошаговая заявка, «Мои заявки» с статусами.
+ *            мини-приложение (WebApp), пошаговая заявка, «Мои заявки» с статусами.
  *   АДМИН:   /stats (полная аналитика), /leads (журнал заявок), /users,
  *            /broadcast (рассылка), кнопки смены статуса заявок, уведомления.
- *   САЙТ:    POST-заявки с сайта → админу + в журнал.
+ *   САЙТ:    POST-заявки с сайта и мини-приложения → админу + в журнал.
  *
  * Настройка: @BotFather → токен; секреты BOT_TOKEN, ADMIN_CHAT_ID;
  * KV SYNAPSE_KV; вебхук /tg. Подробно в README.md.
  */
 
 const SITE_URL = "https://klontim213.github.io/synapse-automation/";
+const MINIAPP_URL = "https://synapse34-bot.timfarazi134.workers.dev/app";
 const PHONE = "+7 (905) 063-96-69";
 const PHONE_TEL = "tel:+79050639669";
 const EMAIL = "timfarazi@mail.ru";
@@ -31,15 +32,22 @@ const ik = (rows) => ({ reply_markup: { inline_keyboard: rows } });
 /* ================= клавиатуры ================= */
 
 const mainMenu = ik([
-  [{ text: "🧩 Услуги студии", callback_data: "svc" }],
-  [{ text: "🧮 Калькулятор стоимости", callback_data: "calc" }],
-  [{ text: "🏆 Кейсы и результаты", callback_data: "cases" }],
-  [{ text: "🎮 Демо ИИ-ассистента", callback_data: "demo_on" }],
-  [{ text: "❓ Частые вопросы", callback_data: "faq" }],
-  [{ text: "📝 Оставить заявку", callback_data: "lead" }],
-  [{ text: "📋 Мои заявки", callback_data: "myleads" }],
+  [{ text: "🚀 Приложение Синапс34", web_app: { url: MINIAPP_URL } }],
   [
-    { text: "🌐 Сайт и калькулятор", url: SITE_URL },
+    { text: "🧩 Услуги", callback_data: "svc" },
+    { text: "🧮 Калькулятор", callback_data: "calc" },
+  ],
+  [
+    { text: "🏆 Кейсы", callback_data: "cases" },
+    { text: "🎮 Демо ИИ", callback_data: "demo_on" },
+  ],
+  [
+    { text: "❓ FAQ", callback_data: "faq" },
+    { text: "📋 Мои заявки", callback_data: "myleads" },
+  ],
+  [{ text: "📝 Оставить заявку", callback_data: "lead" }],
+  [
+    { text: "🌐 Сайт", url: SITE_URL },
     { text: "📞 Контакты", callback_data: "contacts" },
   ],
 ]);
@@ -510,6 +518,7 @@ async function cmdStats(env, chatId) {
     direct: "Прямой переход",
     telegram: "Заявка из Telegram",
     site_form_lead: "Форма на сайте",
+    miniapp: "Мини-приложение",
   };
   const rows = Object.entries(t)
     .filter(([k]) => k !== "__total")
@@ -757,6 +766,142 @@ async function handleTelegramUpdate(env, update) {
   return null;
 }
 
+/* ================= мини-приложение ================= */
+
+const MINI_APP_HTML = `<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Синапс34 — автоматизация и ИИ</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#0d1117;--card:#161d27;--card2:#1c2531;--accent:#4f8cff;--accent2:#9b6bff;--text:#e8edf4;--muted:#8b96a5;--ok:#3ddc84}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 80% -10%,#24344d 0%,var(--bg) 55%);color:var(--text);font-family:-apple-system,'Segoe UI',Roboto,Inter,sans-serif;line-height:1.55;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+.hero{text-align:center;padding:26px 0 18px}
+.logo{width:74px;height:74px;border-radius:22px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 14px;box-shadow:0 12px 32px rgba(79,140,255,.35)}
+h1{font-size:24px;letter-spacing:.3px}
+.sub{color:var(--muted);font-size:14px;margin-top:6px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid rgba(255,255,255,.06);border-radius:18px;padding:18px;margin-top:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+h2{font-size:17px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.svc{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:12px;cursor:pointer;transition:.15s}
+.svc:active{transform:scale(.97)}
+.svc .ic{font-size:22px}
+.svc b{display:block;font-size:13px;margin-top:6px}
+.svc span{font-size:12px;color:var(--muted)}
+.hidden{display:none}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+input,select,textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;color:var(--text);padding:12px 14px;font-size:15px;outline:none;font-family:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+textarea{resize:vertical;min-height:90px}
+.btn{width:100%;margin-top:16px;border:0;border-radius:14px;padding:14px;font-size:15px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));cursor:pointer;box-shadow:0 8px 20px rgba(79,140,255,.35)}
+.btn:active{transform:scale(.98)}
+.result{margin-top:14px;background:rgba(61,220,132,.1);border:1px solid rgba(61,220,132,.3);border-radius:14px;padding:14px;font-size:14px}
+.result b{color:var(--ok)}
+.okbox{text-align:center;padding:26px 12px}
+.okbox .big{font-size:44px}
+.note{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
+.contacts{text-align:center;color:var(--muted);font-size:13px;margin-top:18px}
+.contacts a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="logo">⚡</div>
+    <h1>Синапс34</h1>
+    <div class="sub">Автоматизация бизнес-процессов и внедрение ИИ</div>
+  </div>
+
+  <div class="card">
+    <h2>🧩 Что мы делаем</h2>
+    <div class="grid" id="svcGrid"></div>
+  </div>
+
+  <div class="card" id="calcCard">
+    <h2>🧮 Калькулятор стоимости</h2>
+    <label>Что автоматизируем?</label>
+    <select id="cArea">
+      <option value="bots">🤖 Бот / ИИ-ассистент</option>
+      <option value="int">🔌 Интеграция CRM / 1С</option>
+      <option value="docs">📄 Документы и отчёты</option>
+      <option value="an">📊 Аналитика / дашборд</option>
+    </select>
+    <label>Объём задачи</label>
+    <select id="cSize">
+      <option value="s">🌱 Одна небольшая задача</option>
+      <option value="m">⚙️ Процесс целиком</option>
+      <option value="l">🏢 Несколько отделов</option>
+    </select>
+    <button class="btn" onclick="calc()">Посчитать смету</button>
+    <div id="calcOut"></div>
+  </div>
+
+  <div class="card">
+    <h2>📝 Оставить заявку</h2>
+    <div id="formBox">
+      <label>Имя или компания</label>
+      <input id="fName" placeholder="Как к вам обращаться">
+      <label>Телефон или @username</label>
+      <input id="fContact" placeholder="+7 ... или @name">
+      <label>Задача</label>
+      <textarea id="fMsg" placeholder="Что нужно автоматизировать?"></textarea>
+      <button class="btn" onclick="sendLead()">Отправить заявку</button>
+      <div class="note">Заявка сразу попадёт Тимуру — ответ в течение рабочего дня</div>
+    </div>
+    <div id="okBox" class="okbox hidden">
+      <div class="big">✅</div>
+      <h2 style="margin-top:8px">Заявка принята!</h2>
+      <div class="sub">Тимур свяжется с вами в течение рабочего дня.</div>
+    </div>
+  </div>
+
+  <div class="contacts">
+    📞 +7 (905) 063-96-69 · 📧 <a href="mailto:timfarazi@mail.ru">timfarazi@mail.ru</a><br>
+    <a href="https://klontim213.github.io/synapse-automation/">🌐 Сайт студии</a>
+  </div>
+</div>
+<script>
+var tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){tg.ready();tg.expand();tg.setHeaderColor('#0d1117');tg.setBackgroundColor('#0d1117');}
+var SERVICES=[
+ {ic:'🤖',t:'ИИ-боты',p:'от 60 000 ₽'},
+ {ic:'🔌',t:'Интеграции',p:'от 80 000 ₽'},
+ {ic:'📄',t:'Документы',p:'от 50 000 ₽'},
+ {ic:'📊',t:'Аналитика',p:'от 70 000 ₽'}];
+document.getElementById('svcGrid').innerHTML=SERVICES.map(function(s){
+ return '<div class="svc" onclick="pick()">'+s.ic+'<b>'+s.t+'</b><span>'+s.p+'</span></div>';}).join('');
+function pick(){document.getElementById('calcCard').scrollIntoView({behavior:'smooth'});}
+var BASE={bots:60000,int:80000,docs:50000,an:70000};
+var MULT={s:[1,1.4],m:[1.5,2.2],l:[2.5,4]};
+var TERMS={s:'2–3 недели',m:'3–5 недель',l:'от 6 недель'};
+function fmt(n){return n.toLocaleString('ru-RU');}
+function calc(){
+ var a=document.getElementById('cArea').value,s=document.getElementById('cSize').value;
+ var r=BASE[a],m=MULT[s];
+ var lo=Math.round(r*m[0]/1000)*1000,hi=Math.round(r*m[1]/1000)*1000;
+ document.getElementById('calcOut').innerHTML='<div class="result">💰 Бюджет: <b>от '+fmt(lo)+' ₽ до '+fmt(hi)+' ₽</b><br>⏱ Срок: <b>'+TERMS[s]+'</b><br><span style="color:var(--muted);font-size:12px">Точную смету зафиксируем после бесплатной консультации</span></div>';
+}
+function sendLead(){
+ var n=document.getElementById('fName').value.trim(),
+     c=document.getElementById('fContact').value.trim(),
+     m=document.getElementById('fMsg').value.trim();
+ if(!n||!c||!m){alert('Заполните все поля');return;}
+ fetch('/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,contact:c,message:m,page:'/miniapp',source:'miniapp'})})
+ .then(function(r){return r.json();})
+ .then(function(){
+   document.getElementById('formBox').classList.add('hidden');
+   document.getElementById('okBox').classList.remove('hidden');
+   if(tg&&tg.MainButton){tg.MainButton.setText('Заявка отправлена ✓');tg.MainButton.show();}
+ }).catch(function(){alert('Не удалось отправить. Попробуйте позже или позвоните: +7 905 063-96-69');});
+}
+</script>
+</body>
+</html>`;
+
 /* ================= HTTP-вход ================= */
 
 export default {
@@ -782,6 +927,12 @@ export default {
       return Response.json({ ok: true });
     }
 
+    if (url.pathname === "/app") {
+      return new Response(MINI_APP_HTML, {
+        headers: { "Content-Type": "text/html; charset=utf-8" },
+      });
+    }
+
     if (request.method === "POST") {
       const data = await request.json().catch(() => null);
       if (!data) {
@@ -792,9 +943,9 @@ export default {
         uid: null,
         name: (data.name || "—").slice(0, 100),
         contact: (data.contact || "—").slice(0, 100),
-        message: (data.message || "—").slice(0, 2000),
+        message: (data.message || "—"slice(0, 2000)),
         page: (data.page || "").slice(0, 200),
-        source: "site_form_lead",
+        source: (data.source || "site_form_lead").slice(0, 50),
         status: "new",
         at: new Date().toISOString(),
       };
