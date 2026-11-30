@@ -306,14 +306,14 @@ if (canvas && !reduced) {
         const a = nodes[i], b = nodes[j];
         const d = Math.hypot(a.x - b.x, a.y - b.y);
         if (d < LINK) {
-          ctx.strokeStyle = `rgba(178, 242, 78, ${(1 - d / LINK) * 0.16})`;
+          ctx.strokeStyle = `rgba(214, 82, 30, ${(1 - d / LINK) * 0.28})`;
           ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
       }
     }
     for (const p of nodes) {
-      ctx.fillStyle = "rgba(178, 242, 78, 0.5)";
+      ctx.fillStyle = "rgba(26, 29, 42, 0.4)";
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
     }
     raf = requestAnimationFrame(draw);
