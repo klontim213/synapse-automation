@@ -860,7 +860,8 @@ textarea{resize:vertical;min-height:90px}
   </div>
 
   <div class="contacts">
-    📞 +7 (905) 063-96-69 · 📧 <a href="mailto:timfarazi@mail.ru">timfarazi@mail.ru</a><br>
+    📞 <a href="#" onclick="return false">+7 (905) 063-96-69</a> ·
+    📧 <a href="mailto:timfarazi@mail.ru">timfarazi@mail.ru</a><br>
     <a href="https://klontim213.github.io/synapse-automation/">🌐 Сайт студии</a>
   </div>
 </div>
@@ -873,8 +874,8 @@ var SERVICES=[
  {ic:'📄',t:'Документы',p:'от 50 000 ₽'},
  {ic:'📊',t:'Аналитика',p:'от 70 000 ₽'}];
 document.getElementById('svcGrid').innerHTML=SERVICES.map(function(s){
- return '<div class="svc" onclick="pick()">'+s.ic+'<b>'+s.t+'</b><span>'+s.p+'</span></div>';}).join('');
-function pick(){document.getElementById('calcCard').scrollIntoView({behavior:'smooth'});}
+ return '<div class="svc" onclick="pick(\''+s.t+'\')"><div class="ic">'+s.ic+'</div><b>'+s.t+'</b><span>'+s.p+'</span></div>';}).join('');
+function pick(t){document.getElementById('calcCard').scrollIntoView({behavior:'smooth'});}
 var BASE={bots:60000,int:80000,docs:50000,an:70000};
 var MULT={s:[1,1.4],m:[1.5,2.2],l:[2.5,4]};
 var TERMS={s:'2–3 недели',m:'3–5 недель',l:'от 6 недель'};
@@ -943,7 +944,7 @@ export default {
         uid: null,
         name: (data.name || "—").slice(0, 100),
         contact: (data.contact || "—").slice(0, 100),
-        message: (data.message || "—"slice(0, 2000)),
+        message: (data.message || "—").slice(0, 2000),
         page: (data.page || "").slice(0, 200),
         source: (data.source || "site_form_lead").slice(0, 50),
         status: "new",
