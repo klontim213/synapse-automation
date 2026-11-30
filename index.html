@@ -350,7 +350,7 @@ details .ans{padding:0 26px 24px;color:var(--ink-2);font-size:15px;max-width:65c
 }
 .form label{display:flex;flex-direction:column;gap:8px;font-size:13.5px;font-weight:800;color:var(--ink-2)}
 .form input,.form textarea{
-  font:inherit;font-size:15px;color:var(--ink);
+  font:inherit;font-size:16px;color:var(--ink);
   background:var(--paper);border:1.5px solid var(--ink);border-radius:10px;
   padding:13px 16px;transition:border-color .2s ease;width:100%;
 }
@@ -483,6 +483,17 @@ body:hover #glow{opacity:1}
   .reveal{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+
+/* ============ продакшн-полировка: zero layout shift и переносы ============ */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+a,.legal,.modal-box,.modal-box p,footer p,.case p,.form-success p{overflow-wrap:anywhere}
+.flow-mini .fm{max-width:100%}
+@media (max-width:390px){
+  .flow-mini .fm{white-space:normal;overflow-wrap:anywhere}
+  .flow-mini .fm-row{gap:6px}
+  .case .res b{white-space:normal}
+}
+.chat-input input{font-size:16px}
 </style>
 </head>
 <body>

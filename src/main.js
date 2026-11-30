@@ -353,7 +353,7 @@ form.addEventListener("submit", async (e) => {
   const payload = { name, contact, message, page: location.href, sentAt: new Date().toISOString() };
 
   // дублирование в Telegram доступно в любом случае
-  $("#tg-duplicate").href = TG_URL;
+  $("#tg-duplicate").href = "https://t.me/share/url?url=" + encodeURIComponent("https://klontim213.github.io/synapse-automation/") + "&text=" + encodeURIComponent(text);
 
   if (WEBHOOK_URL) {
     try {
