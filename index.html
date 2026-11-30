@@ -1,958 +1,526 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Синапс34 — автоматизация бизнеса и внедрение ИИ | Волгоград</title>
-<meta name="description" content="Синапс34 — ИТ-автоматизация бизнес-процессов и внедрение искусственного интеллекта в Волгограде и онлайн по всей России: ИИ-ассистенты, чат-боты в Telegram, интеграции CRM/1С, аналитика. Прототип за 14 дней.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Синапс34 — автоматизация бизнеса и внедрение ИИ">
-<meta property="og:description" content="Аудируем процессы, убираем рутину и внедряем искусственный интеллект: ИИ-ассистенты, чат-боты, интеграции и аналитика. Волгоград, работаем по всей России.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d6521e'/%3E%3Ccircle cx='11' cy='16' r='3' fill='%23faf6ec'/%3E%3Ccircle cx='21' cy='10.5' r='2.4' fill='%23faf6ec'/%3E%3Ccircle cx='21' cy='21.5' r='2.4' fill='%23faf6ec'/%3E%3Cpath d='M13.5 14.5 18.8 11.7M13.5 17.5 18.8 20.3' stroke='%23faf6ec' stroke-width='1.6'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<style>
-/* ============ токены ============ */
-:root{
-  --paper:         oklch(0.952 0.014 88);
-  --paper-2:       oklch(0.925 0.02 88);
-  --card:          oklch(0.985 0.008 90);
-  --ink:           oklch(0.26 0.025 45);
-  --ink-2:         oklch(0.44 0.025 55);
-  --ink-3:         oklch(0.52 0.02 60);
-  --accent:        oklch(0.6 0.2 45);
-  --accent-deep:   oklch(0.5 0.19 45);
-  --mark:          oklch(0.92 0.14 95);
-  --danger:        oklch(0.5 0.18 25);
-  --wa:            oklch(0.72 0.22 155);
-  --radius: 14px;
-  --font-display: "Unbounded", "Manrope", sans-serif;
-  --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip;max-width:100%}
-body{
-  font:16px/1.65 var(--font-body);
-  color:var(--ink);
-  background:var(--paper);
-  -webkit-font-smoothing:antialiased;
-  overflow-x:clip;
-  max-width:100%;
-}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-button{font:inherit;cursor:pointer;color:inherit}
-:focus-visible{outline:2px solid var(--accent-deep);outline-offset:3px;border-radius:4px}
-::selection{background:var(--accent);color:var(--card)}
-::-webkit-scrollbar{width:11px}
-::-webkit-scrollbar-track{background:var(--paper-2)}
-::-webkit-scrollbar-thumb{background:var(--ink-3);border-radius:8px;border:2px solid var(--paper-2)}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Синапс34 — ИТ-автоматизация и внедрение ИИ в Волгограде</title>
+  <meta name="description" content="Автоматизация бизнес-процессов, чат-боты, интеграции CRM и 1С, внедрение искусственного интеллекта. Студия Синапс34, Волгоград." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg:#07090f;
+      --bg2:#0b0f1a;
+      --panel:rgba(255,255,255,.045);
+      --line:rgba(255,255,255,.09);
+      --txt:#eef2ff;
+      --mut:#8b95b3;
+      --acc:#5eead4;
+      --acc2:#a78bfa;
+      --grad:linear-gradient(100deg,#5eead4,#60a5fa 55%,#a78bfa);
+      --r:18px;
+      --font-d:'Unbounded',sans-serif;
+      --font-b:'Manrope',sans-serif;
+      --font-m:'JetBrains Mono',monospace;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--txt);font-family:var(--font-b);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    ::selection{background:rgba(94,234,212,.28)}
+    a{color:inherit;text-decoration:none}
+    img,svg,canvas{display:block;max-width:100%}
+    .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+    .mono{font-family:var(--font-m)}
 
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-section{padding:104px 0;scroll-margin-top:84px}
+    /* ---------- header ---------- */
+    header{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,9,15,.62);border-bottom:1px solid var(--line)}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+    .logo{display:flex;align-items:center;gap:10px;font-family:var(--font-d);font-weight:800;font-size:17px;letter-spacing:.04em}
+    .logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .logo .pulse{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);animation:pl 2.4s infinite}
+    @keyframes pl{0%,100%{opacity:1}50%{opacity:.35}}
+    .nav nav{display:flex;gap:26px;font-size:14px;color:var(--mut)}
+    .nav nav a{transition:color .2s}
+    .nav nav a:hover{color:var(--txt)}
+    .nav .cta{font-size:13.5px;font-weight:700;padding:10px 18px;border:1px solid var(--line);border-radius:99px;background:var(--panel);transition:.25s}
+    .nav .cta:hover{border-color:var(--acc);color:var(--acc)}
+    @media(max-width:860px){.nav nav{display:none}}
 
-h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.15;text-wrap:balance;color:var(--ink)}
-h2{font-size:clamp(26px,3.4vw,40px);letter-spacing:-0.01em}
-.lead{color:var(--ink-2);font-size:18px;max-width:60ch}
-.sec-head{margin-bottom:56px;display:flex;flex-direction:column;gap:14px}
-.sec-tag{
-  font-family:var(--font-mono);
-  font-size:12.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
-  color:var(--accent-deep);display:flex;align-items:center;gap:12px;
-}
-.sec-tag::before{content:"";width:26px;height:2px;background:var(--accent)}
-.mark{
-  background:linear-gradient(100deg, transparent 1%, var(--mark) 4%, var(--mark) 96%, transparent 99%);
-  color:var(--ink);padding:0 .08em;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone;
-}
+    /* ---------- hero ---------- */
+    .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 70px;overflow:hidden}
+    #net{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+    .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+    @media(max-width:960px){.hero .wrap{grid-template-columns:1fr}}
+    .tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-m);font-size:12px;color:var(--acc);border:1px solid rgba(94,234,212,.3);padding:7px 14px;border-radius:99px;background:rgba(94,234,212,.06);margin-bottom:26px}
+    .tag i{width:6px;height:6px;border-radius:50%;background:var(--acc);animation:pl 2s infinite}
+    h1{font-family:var(--font-d);font-weight:800;font-size:clamp(30px,4.6vw,56px);line-height:1.12;letter-spacing:-.01em}
+    h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p.lead{margin:22px 0 34px;color:var(--mut);font-size:clamp(15px,1.4vw,18px);max-width:560px}
+    .btns{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;padding:15px 28px;border-radius:14px;cursor:pointer;border:0;transition:.25s;font-family:var(--font-b)}
+    .btn-a{background:var(--grad);color:#06131a;box-shadow:0 8px 30px rgba(94,234,212,.25)}
+    .btn-a:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(94,234,212,.35)}
+    .btn-g{background:var(--panel);color:var(--txt);border:1px solid var(--line)}
+    .btn-g:hover{border-color:var(--acc2)}
+    .stats{display:flex;gap:34px;margin-top:52px;flex-wrap:wrap}
+    .stat b{font-family:var(--font-d);font-size:26px;display:block}
+    .stat span{font-size:12.5px;color:var(--mut)}
 
-/* ============ шапка ============ */
-#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60;transition:width .1s linear}
-.site-header{
-  position:fixed;inset:0 0 auto 0;z-index:50;
-  transition:background .25s ease, border-color .25s ease;
-  border-bottom:1px solid transparent;
-}
-.site-header.scrolled{background:oklch(0.952 0.014 88 / 0.9);backdrop-filter:blur(14px);border-bottom-color:var(--ink)}
-.header-in{display:flex;align-items:center;gap:32px;height:72px}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:17px;letter-spacing:.02em}
-.logo b{color:var(--accent-deep);font-weight:700}
-.logo-mark{width:30px;height:30px;flex:none}
-.geo-tag{
-  font-family:var(--font-mono);
-  font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--ink-2);border:1.5px solid var(--ink);border-radius:999px;padding:5px 12px;background:var(--card);
-}
-.nav{display:flex;gap:26px;margin-left:auto}
-.nav a{color:var(--ink-2);font-size:14.5px;font-weight:700;transition:color .2s ease;position:relative}
-.nav a::after{content:"";position:absolute;left:0;bottom:-5px;height:2px;width:0;background:var(--accent);transition:width .22s ease}
-.nav a:hover{color:var(--ink)}
-.nav a:hover::after{width:100%}
-.btn{
-  position:relative;overflow:hidden;
-  display:inline-flex;align-items:center;gap:10px;
-  padding:13px 24px;border-radius:999px;border:2px solid var(--ink);
-  font-weight:800;font-size:15px;line-height:1;background:var(--card);
-  box-shadow:4px 4px 0 var(--ink);
-  transition:transform .15s ease, box-shadow .15s ease, background .15s ease, color .15s ease;
-}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.btn-primary{background:var(--accent);color:var(--ink)}
-.btn-primary::after{
-  content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;
-  background:linear-gradient(100deg,transparent,oklch(1 0 0 / .5),transparent);
-  transform:skewX(-20deg);transition:left .5s ease;
-}
-.btn-primary:hover{background:oklch(0.63 0.2 45)}
-.btn-primary:hover::after{left:130%}
-.btn-ghost{background:var(--card);color:var(--ink)}
-.header-cta{padding:11px 20px;font-size:14px}
-.burger{display:none;background:none;border:0;width:44px;height:44px;align-items:center;justify-content:center;margin-left:auto}
-.burger svg{width:24px;height:24px;stroke:var(--ink)}
-.mobile-menu{
-  position:fixed;inset:72px 0 auto 0;z-index:49;
-  background:var(--card);border-bottom:2px solid var(--ink);
-  padding:12px 24px 24px;display:none;flex-direction:column;gap:4px;
-}
-.mobile-menu.open{display:flex}
-.mobile-menu a{padding:14px 4px;font-weight:800;border-bottom:1px dashed var(--ink-3);color:var(--ink)}
-.mobile-menu a:last-child{border-bottom:0}
+    .term{background:#0a0e18;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:rotate(1.2deg)}
+    .term .bar{display:flex;gap:7px;padding:13px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
+    .term .bar i{width:11px;height:11px;border-radius:50%;background:#2a3350}
+    .term .bar i:nth-child(1){background:#f87171}.term .bar i:nth-child(2){background:#fbbf24}.term .bar i:nth-child(3){background:#34d399}
+    .term pre{padding:22px;font-family:var(--font-m);font-size:12.8px;line-height:1.75;color:#b7c3e6;min-height:250px;white-space:pre-wrap}
+    .term .ok{color:#34d399}.term .k{color:#7dd3fc}.term .s{color:#fbbf24}.term .c{color:#56618a}
+    .caret{display:inline-block;width:8px;height:15px;background:var(--acc);vertical-align:-2px;animation:pl 1s steps(2) infinite}
 
-/* ============ hero ============ */
-.hero{position:relative;padding:190px 0 120px;overflow:hidden}
-#net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
-.hero .wrap{position:relative;z-index:1}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
-.tag{
-  display:inline-flex;align-items:center;gap:10px;
-  border:1.5px solid var(--ink);border-radius:999px;padding:8px 16px;background:var(--card);
-  font-family:var(--font-mono);
-  font-size:13px;font-weight:700;color:var(--ink-2);width:fit-content;
-}
-.tag .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2.2s ease infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-.hero h1{font-size:clamp(34px,5vw,60px);font-weight:700;margin:26px 0 22px;letter-spacing:-0.015em;min-height:2.3em}
-.hero h1 .hl{color:var(--accent-deep)}
-.hero h1 .caret{display:none;width:3px;height:.95em;background:var(--accent);vertical-align:-0.12em;margin-left:4px;animation:caret 1s steps(2) infinite}
-.hero h1.typing .caret{display:inline-block}
-@keyframes caret{50%{opacity:0}}
-.hero .lead{margin-bottom:36px}
-.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
-.hero-stats{display:flex;gap:44px;margin-top:56px;flex-wrap:wrap}
-.hero-stats .num{font-family:var(--font-display);font-size:30px;font-weight:700;color:var(--accent-deep)}
-.hero-stats .lbl{font-size:14px;color:var(--ink-3);max-width:16ch;margin-top:4px}
+    /* ---------- sections ---------- */
+    section{padding:96px 0}
+    .sec-head{max-width:640px;margin-bottom:56px}
+    .sec-head .n{font-family:var(--font-m);font-size:13px;color:var(--acc2);letter-spacing:.2em;text-transform:uppercase}
+    h2{font-family:var(--font-d);font-weight:600;font-size:clamp(24px,3vw,38px);line-height:1.2;margin:14px 0 16px;letter-spacing:-.01em}
+    .sec-head p{color:var(--mut);font-size:16px}
 
-.flow-card{
-  background:var(--card);border:2px solid var(--ink);border-radius:20px;
-  padding:28px;display:flex;flex-direction:column;gap:14px;
-  box-shadow:10px 10px 0 oklch(0.26 0.025 45 / 0.15);
-  transform:rotate(.6deg);
-}
-.flow-card header{display:flex;align-items:center;gap:8px;padding-bottom:6px}
-.flow-card header i{width:10px;height:10px;border-radius:50%;background:var(--ink-3)}
-.flow-card header i:first-child{background:var(--accent)}
-.flow-row{
-  display:flex;align-items:center;gap:14px;
-  background:var(--paper);border:1.5px solid var(--ink);border-radius:12px;padding:14px 16px;
-  animation:flowin .6s ease both;
-}
-.flow-row:nth-child(3){animation-delay:.15s}
-.flow-row:nth-child(4){animation-delay:.3s}
-.flow-row:nth-child(5){animation-delay:.45s}
-@keyframes flowin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.flow-row .fi{width:36px;height:36px;flex:none;border-radius:10px;background:var(--mark);display:flex;align-items:center;justify-content:center}
-.flow-row .fi svg{width:18px;height:18px;stroke:var(--ink)}
-.flow-row b{font-size:14.5px;display:block;color:var(--ink)}
-.flow-row span{font-size:12.5px;color:var(--ink-3)}
-.flow-row .ok{margin-left:auto;font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--accent-deep);white-space:nowrap}
-.flow-arrow{align-self:center;color:var(--accent-deep);line-height:1;font-weight:800}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media(max-width:960px){.grid3{grid-template-columns:1fr}}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;position:relative;overflow:hidden;transition:.3s}
+    .card:hover{transform:translateY(-4px);border-color:rgba(94,234,212,.35)}
+    .card::after{content:"";position:absolute;inset:auto -30% -60% auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,.14),transparent 70%)}
+    .card .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(94,234,212,.08);border:1px solid rgba(94,234,212,.25);margin-bottom:20px}
+    .card .ico svg{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .card h3{font-size:17.5px;font-weight:800;margin-bottom:10px}
+    .card p{font-size:14px;color:var(--mut)}
+    .card .pr{margin-top:18px;font-family:var(--font-m);font-size:13px;color:var(--acc)}
 
-/* ============ бегущая строка ============ */
-.marquee{
-  border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
-  padding:18px 0;overflow:hidden;background:var(--accent);
-  transform:rotate(-.6deg) scale(1.01);margin:20px 0;
-}
-.marquee-track{display:flex;gap:56px;width:max-content;animation:scroll 30s linear infinite}
-.marquee span{
-  font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--card);
-  white-space:nowrap;display:flex;align-items:center;gap:56px;
-}
-.marquee span::after{content:"";width:8px;height:8px;background:var(--card);transform:rotate(45deg);flex:none}
-@keyframes scroll{to{transform:translateX(-50%)}}
+    /* ---------- process ---------- */
+    .proc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:st}
+    @media(max-width:960px){.proc{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.proc{grid-template-columns:1fr}}
+    .step{border-top:1px solid var(--line);padding-top:22px;position:relative}
+    .step::before{counter-increment:st;content:"0" counter(st);font-family:var(--font-m);font-size:13px;color:var(--acc2)}
+    .step h3{font-size:16px;font-weight:800;margin:12px 0 8px}
+    .step p{font-size:13.5px;color:var(--mut)}
+    .step .t{margin-top:14px;display:inline-block;font-family:var(--font-m);font-size:11.5px;color:var(--acc);border:1px solid rgba(94,234,212,.25);padding:4px 10px;border-radius:99px}
 
-/* ============ услуги ============ */
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.svc{
-  background:var(--card);border:2px solid var(--ink);border-radius:var(--radius);
-  padding:30px 28px;display:flex;flex-direction:column;gap:14px;
-  box-shadow:6px 6px 0 oklch(0.26 0.025 45 / 0.12);
-  transition:transform .18s ease, box-shadow .18s ease;
-}
-.svc:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--accent)}
-.svc .ic{width:46px;height:46px;border-radius:12px;background:var(--mark);border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center}
-.svc .ic svg{width:22px;height:22px;stroke:var(--ink)}
-.svc h3{font-size:18px;font-weight:800;font-family:var(--font-body)}
-.svc p{color:var(--ink-2);font-size:15px}
-.svc ul{list-style:none;margin-top:auto;display:flex;flex-direction:column;gap:8px;border-top:1px dashed var(--ink-3);padding-top:14px}
-.svc li{font-size:13.5px;color:var(--ink-3);display:flex;gap:10px;align-items:baseline}
-.svc li::before{content:"";width:6px;height:6px;background:var(--accent);flex:none;transform:translateY(-1px) rotate(45deg)}
+    /* ---------- calculator ---------- */
+    .calc{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:34px}
+    @media(max-width:960px){.calc{grid-template-columns:1fr;padding:24px}}
+    .calc h3{font-family:var(--font-d);font-size:19px;font-weight:600;margin-bottom:22px}
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+    .chip{font-size:13.5px;font-weight:600;padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer;transition:.2s;color:var(--mut);user-select:none}
+    .chip.on{background:rgba(94,234,212,.12);border-color:var(--acc);color:var(--acc)}
+    .rng{width:100%;accent-color:var(--acc);margin:6px 0 4px}
+    .row-b{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);font-family:var(--font-m)}
+    .sum{background:#0a0e18;border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+    .sum .lbl{font-family:var(--font-m);font-size:12px;color:var(--mut);letter-spacing:.15em;text-transform:uppercase}
+    .sum .val{font-family:var(--font-d);font-size:clamp(30px,3.4vw,44px);font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .sum .sub{font-size:13.5px;color:var(--mut)}
+    .sum .rng-note{margin-top:14px;font-size:12.5px;color:#56618a;font-family:var(--font-m)}
 
-/* ============ процесс ============ */
-.process{background:var(--paper-2);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:step}
-.step{border-top:3px solid var(--ink);padding-top:22px;position:relative;transition:border-color .25s ease}
-.step:hover{border-top-color:var(--accent)}
-.step::before{
-  counter-increment:step;content:"0" counter(step);
-  font-family:var(--font-display);font-size:14px;font-weight:700;color:var(--accent-deep);
-}
-.step h3{font-size:18px;margin:14px 0 10px;font-family:var(--font-body);font-weight:800}
-.step p{color:var(--ink-2);font-size:14.5px}
+    /* ---------- cases marquee ---------- */
+    .mq{overflow:hidden;border-block:1px solid var(--line);padding:26px 0;background:rgba(255,255,255,.015)}
+    .mq .tr{display:flex;gap:56px;width:max-content;animation:mq 30s linear infinite}
+    .mq span{font-family:var(--font-d);font-size:15px;color:#3d4767;white-space:nowrap;display:flex;align-items:center;gap:56px}
+    .mq span i{width:7px;height:7px;border-radius:50%;background:var(--acc2);display:inline-block;opacity:.6}
+    @keyframes mq{to{transform:translateX(-50%)}}
 
-/* ============ цифры ============ */
-.numbers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.number-card{border:2px solid var(--ink);border-radius:var(--radius);padding:30px 26px;background:var(--card);box-shadow:6px 6px 0 oklch(0.26 0.025 45 / 0.12)}
-.number-card .v{font-family:var(--font-display);font-size:clamp(30px,3vw,42px);font-weight:700;color:var(--accent-deep);letter-spacing:-0.02em}
-.number-card .t{color:var(--ink-2);font-size:15px;margin-top:10px}
+    /* ---------- ai demo ---------- */
+    .demo{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+    @media(max-width:960px){.demo{grid-template-columns:1fr}}
+    .chat{background:#0a0e18;border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden;min-height:420px}
+    .chat .hd{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700}
+    .chat .hd i{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pl 2s infinite}
+    .chat .body{flex:1;padding:20px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}
+    .msg{max-width:82%;padding:12px 16px;border-radius:14px;font-size:14px;animation:up .35s}
+    @keyframes up{from{opacity:0;transform:translateY(8px)}}
+    .msg.u{align-self:flex-end;background:rgba(167,139,250,.14);border:1px solid rgba(167,139,250,.3);border-bottom-right-radius:4px}
+    .msg.b{align-self:flex-start;background:rgba(94,234,212,.07);border:1px solid rgba(94,234,212,.2);border-bottom-left-radius:4px}
+    .chat .inp{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line)}
+    .chat .inp input{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--txt);font-family:var(--font-b);font-size:14px;outline:none}
+    .chat .inp input:focus{border-color:var(--acc)}
+    .chat .inp button{background:var(--grad);border:0;color:#06131a;font-weight:800;border-radius:10px;padding:0 20px;cursor:pointer;font-family:var(--font-b)}
+    .demo-info{display:flex;flex-direction:column;gap:16px;justify-content:center}
+    .demo-info .li{display:flex;gap:14px;align-items:flex-start}
+    .demo-info .li b{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;background:rgba(94,234,212,.08);border:1px solid rgba(94,234,212,.25);font-family:var(--font-m);font-size:13px;color:var(--acc)}
+    .demo-info .li div h4{font-size:15px;margin-bottom:3px}
+    .demo-info .li div p{font-size:13.5px;color:var(--mut)}
 
-/* ============ калькулятор ============ */
-.calc-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
-.calc-box{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:34px 32px;display:flex;flex-direction:column;gap:26px;box-shadow:8px 8px 0 oklch(0.26 0.025 45 / 0.12)}
-.calc-box h3{font-size:16px;font-family:var(--font-body);font-weight:800}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{
-  border:1.5px solid var(--ink);border-radius:999px;background:var(--card);
-  color:var(--ink-2);font-size:14px;font-weight:700;padding:10px 18px;
-  transition:all .15s ease;box-shadow:3px 3px 0 oklch(0.26 0.025 45 / 0.15);
-}
-.chip:hover{border-color:var(--accent-deep);color:var(--ink)}
-.chip.on{background:var(--accent);border-color:var(--ink);color:var(--ink);font-weight:800;box-shadow:2px 2px 0 var(--ink)}
-.calc-result{
-  background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:34px 32px;
-  position:sticky;top:96px;display:flex;flex-direction:column;gap:14px;
-  box-shadow:8px 8px 0 oklch(0.26 0.025 45 / 0.12);
-}
-.calc-result .lbl{font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
-.calc-result .sum{font-family:var(--font-display);font-size:clamp(24px,2.6vw,34px);font-weight:700;color:var(--accent-deep);letter-spacing:-0.02em;min-height:2.4em;display:flex;align-items:center}
-.calc-result .term{font-size:14.5px;color:var(--ink-2);min-height:1.5em}
-.calc-result .note{font-size:12.5px;color:var(--ink-3);border-top:1px dashed var(--ink-3);padding-top:14px}
+    /* ---------- about / why ---------- */
+    .why{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start}
+    @media(max-width:960px){.why{grid-template-columns:1fr}}
+    .why .photo{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/4.6;background:radial-gradient(120% 120% at 20% 10%,#16204055,transparent),#0a0e18}
+    .why .photo svg{position:absolute;inset:0;width:100%;height:100%}
+    .why .badge{position:absolute;left:18px;bottom:18px;background:rgba(7,9,15,.8);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:12.5px}
+    .why .badge b{display:block;font-family:var(--font-m);color:var(--acc);font-size:14px}
+    .wlist{display:flex;flex-direction:column;gap:14px}
+    .witem{display:flex;gap:16px;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;transition:.25s}
+    .witem:hover{border-color:rgba(94,234,212,.3)}
+    .witem b{font-family:var(--font-m);color:var(--acc2);font-size:13px;flex:none;padding-top:2px}
+    .witem h4{font-size:15.5px;margin-bottom:4px}
+    .witem p{font-size:13.5px;color:var(--mut)}
 
-/* ============ демо-чат ============ */
-.chat-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
-.chat-copy h2{margin-bottom:16px}
-.chat-copy .lead{margin-bottom:26px}
-.chat-points{display:flex;flex-direction:column;gap:12px}
-.chat-points div{display:flex;gap:12px;align-items:baseline;font-size:15px;color:var(--ink-2)}
-.chat-points div::before{content:"";width:6px;height:6px;background:var(--accent);flex:none;transform:translateY(-1px) rotate(45deg)}
-.chat{
-  background:var(--card);border:2px solid var(--ink);border-radius:20px;overflow:hidden;
-  display:flex;flex-direction:column;box-shadow:10px 10px 0 oklch(0.26 0.025 45 / 0.15);
-  transform:rotate(-.5deg);
-}
-.chat-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:2px solid var(--ink);background:var(--mark)}
-.chat-head .av{width:36px;height:36px;border-radius:50%;background:var(--card);border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
-.chat-head .av svg{width:18px;height:18px;stroke:var(--ink)}
-.chat-head b{font-size:14.5px;display:block}
-.chat-head span{font-size:12px;color:var(--accent-deep);display:flex;align-items:center;gap:6px;font-weight:700}
-.chat-head span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s ease infinite}
-.chat-log{padding:20px;display:flex;flex-direction:column;gap:12px;min-height:300px;max-height:380px;overflow-y:auto;background:var(--paper)}
-.msg{max-width:82%;padding:12px 16px;border-radius:16px;font-size:14.5px;line-height:1.5;animation:flowin .35s ease both}
-.msg.bot{background:var(--card);border:1.5px solid var(--ink);border-bottom-left-radius:4px;align-self:flex-start}
-.msg.user{background:var(--accent-deep);color:var(--card);font-weight:700;border-bottom-right-radius:4px;align-self:flex-end}
-.msg.typing{display:flex;gap:5px;padding:16px}
-.msg.typing i{width:7px;height:7px;border-radius:50%;background:var(--ink-3);animation:tp 1s ease infinite}
-.msg.typing i:nth-child(2){animation-delay:.15s}
-.msg.typing i:nth-child(3){animation-delay:.3s}
-@keyframes tp{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
-.msg.status{align-self:center;background:var(--mark);border:1.5px dashed var(--ink-3);font-size:12.5px;color:var(--ink-2);padding:8px 14px}
-.chat-quick{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px 10px;background:var(--paper)}
-.chat-quick button{
-  border:1.5px solid var(--ink);background:var(--card);color:var(--ink-2);
-  font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;transition:all .15s ease;
-  box-shadow:2px 2px 0 oklch(0.26 0.025 45 / 0.15);
-}
-.chat-quick button:hover{border-color:var(--accent-deep);color:var(--ink);transform:translate(-1px,-1px)}
-.chat-input{display:flex;gap:10px;padding:14px 20px;border-top:2px solid var(--ink);background:var(--card)}
-.chat-input input{
-  flex:1;font:inherit;font-size:14px;color:var(--ink);
-  background:var(--paper);border:1.5px solid var(--ink);border-radius:999px;padding:11px 18px;
-}
-.chat-input input:focus{outline:none;border-color:var(--accent-deep)}
-.chat-input button{
-  width:44px;height:44px;flex:none;border:2px solid var(--ink);border-radius:50%;
-  background:var(--accent);display:flex;align-items:center;justify-content:center;
-  transition:transform .15s ease;box-shadow:2px 2px 0 var(--ink);
-}
-.chat-input button:hover{transform:translate(-1px,-1px)}
-.chat-input button svg{width:18px;height:18px;stroke:var(--ink)}
-.chat-cta{display:flex;gap:10px;padding:0 20px 16px;background:var(--card)}
-.chat-cta button{
-  flex:1;border:1.5px solid var(--ink);border-radius:10px;background:var(--paper);
-  font-size:13px;font-weight:800;padding:10px;transition:all .15s ease;
-}
-.chat-cta button:hover{background:var(--mark)}
+    /* ---------- form ---------- */
+    .contact{background:linear-gradient(180deg,transparent,rgba(94,234,212,.03))}
+    .form-card{max-width:680px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:40px}
+    @media(max-width:640px){.form-card{padding:26px}}
+    .fld{margin-bottom:18px}
+    .fld label{display:block;font-size:13px;font-weight:700;margin-bottom:8px;color:#c6cfe8}
+    .fld input,.fld textarea{width:100%;background:#0a0e18;border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--txt);font-family:var(--font-b);font-size:15px;outline:none;transition:border .2s}
+    .fld input:focus,.fld textarea:focus{border-color:var(--acc)}
+    .fld textarea{min-height:120px;resize:vertical}
+    .fld .err{display:none;font-size:12px;color:#f87171;margin-top:6px}
+    .fld.bad input,.fld.bad textarea{border-color:#f87171}
+    .fld.bad .err{display:block}
+    .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mut);margin:6px 0 22px}
+    .consent input{width:17px;height:17px;margin-top:2px;accent-color:var(--acc);flex:none}
+    .consent a{color:var(--acc);border-bottom:1px dashed rgba(94,234,212,.4)}
+    .sent{display:none;text-align:center;padding:44px 10px}
+    .sent .ok-ic{width:70px;height:70px;margin:0 auto 20px;border-radius:50%;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.4);display:grid;place-items:center}
+    .sent .ok-ic svg{width:32px;height:32px;stroke:#34d399;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+    .sent h3{font-family:var(--font-d);font-size:22px;margin-bottom:10px}
+    .sent p{color:var(--mut);font-size:14.5px;margin-bottom:20px}
 
-/* ============ кейсы ============ */
-.cases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.case{
-  border:2px solid var(--ink);border-radius:var(--radius);padding:30px 28px;
-  background:var(--card);display:flex;flex-direction:column;gap:16px;
-  box-shadow:6px 6px 0 oklch(0.26 0.025 45 / 0.12);
-  transition:transform .18s ease, box-shadow .18s ease;
-}
-.case:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--accent)}
-.case .field{font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-deep)}
-.case h3{font-size:19px;font-family:var(--font-body);font-weight:800}
-.case p{color:var(--ink-2);font-size:15px}
-.case .res{margin-top:auto;border-top:2px dashed var(--ink-3);padding-top:16px;display:flex;gap:12px;align-items:baseline}
-.case .res b{font-family:var(--font-display);font-size:24px;color:var(--accent-deep);font-weight:700;white-space:nowrap}
-.case .res span{font-size:13.5px;color:var(--ink-3)}
-.flow-mini{display:flex;flex-direction:column;gap:6px;background:var(--paper);border:1.5px dashed var(--ink-3);border-radius:10px;padding:14px;overflow:hidden}
-.flow-mini .fm-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.flow-mini .fm{
-  font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--ink);
-  background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:4px 8px;white-space:nowrap;
-}
-.flow-mini .fm.hl{background:var(--mark);border-color:var(--accent-deep);color:var(--accent-deep)}
-.flow-mini .fm-arr{color:var(--accent-deep);font-weight:800;font-size:12px}
+    /* ---------- footer ---------- */
+    footer{border-top:1px solid var(--line);padding:44px 0 34px;background:rgba(255,255,255,.012)}
+    .f-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:30px}
+    .f-top .c h4{font-size:13px;font-family:var(--font-m);color:var(--mut);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+    .f-top .c a,.f-top .c span{display:block;font-size:14px;color:#c6cfe8;margin-bottom:8px}
+    .f-top .c a:hover{color:var(--acc)}
+    .f-bot{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12.5px;color:#56618a}
+    .f-bot a{color:#8b95b3;border-bottom:1px dashed rgba(139,149,179,.35);cursor:pointer}
 
-/* ============ faq ============ */
-.faq-list{max-width:820px;display:flex;flex-direction:column;gap:12px}
-details{border:2px solid var(--ink);border-radius:var(--radius);background:var(--card);overflow:hidden;box-shadow:4px 4px 0 oklch(0.26 0.025 45 / 0.12)}
-summary{
-  list-style:none;cursor:pointer;padding:22px 26px;
-  display:flex;align-items:center;justify-content:space-between;gap:20px;
-  font-weight:800;font-size:16.5px;transition:background .15s ease;color:var(--ink);
-}
-summary::-webkit-details-marker{display:none}
-summary:hover{background:var(--mark)}
-summary .pm{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;transition:transform .25s ease, background .25s ease}
-summary .pm svg{width:14px;height:14px;stroke:var(--ink)}
-details[open] summary .pm{transform:rotate(45deg);background:var(--accent)}
-details .ans{padding:0 26px 24px;color:var(--ink-2);font-size:15px;max-width:65ch}
+    /* ---------- floating TG button + policy modal ---------- */
+    .tg-fab{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#2AABEE,#229ED9);display:grid;place-items:center;box-shadow:0 12px 34px rgba(42,171,238,.4);transition:.25s}
+    .tg-fab:hover{transform:translateY(-3px) scale(1.05)}
+    .tg-fab svg{width:27px;height:27px;fill:#fff}
+    dialog#policy{border:1px solid var(--line);background:#0b0f1a;color:var(--txt);border-radius:18px;max-width:640px;width:calc(100% - 40px);padding:0}
+    dialog#policy::backdrop{background:rgba(3,5,10,.7);backdrop-filter:blur(4px)}
+    dialog#policy .p-head{display:flex;justify-content:space-between;align-items:center;padding:20px 26px;border-bottom:1px solid var(--line)}
+    dialog#policy .p-head h3{font-family:var(--font-d);font-size:16px}
+    dialog#policy .p-head button{background:none;border:0;color:var(--mut);font-size:24px;cursor:pointer;line-height:1}
+    dialog#policy .p-body{padding:24px 26px;max-height:60vh;overflow-y:auto;font-size:13.5px;color:#b7c3e6}
+    dialog#policy .p-body h4{margin:18px 0 8px;color:var(--txt)}
+    dialog#policy .p-body p{margin-bottom:10px}
 
-/* ============ контакты ============ */
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
-.contact-info h2{margin-bottom:18px}
-.contact-info .lead{margin-bottom:34px}
-.contact-lines{display:flex;flex-direction:column;gap:14px}
-.contact-lines a{display:flex;align-items:center;gap:14px;color:var(--ink-2);font-weight:700;transition:color .2s ease;width:fit-content}
-.contact-lines a:hover{color:var(--accent-deep)}
-.contact-lines svg{width:20px;height:20px;stroke:var(--accent-deep);flex:none}
-.contact-lines .sub{font-size:12.5px;color:var(--ink-3);font-weight:600;display:block}
-.form{
-  background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:34px 32px;
-  display:flex;flex-direction:column;gap:18px;box-shadow:10px 10px 0 oklch(0.26 0.025 45 / 0.15);
-}
-.form label{display:flex;flex-direction:column;gap:8px;font-size:13.5px;font-weight:800;color:var(--ink-2)}
-.form input,.form textarea{
-  font:inherit;font-size:15px;color:var(--ink);
-  background:var(--paper);border:1.5px solid var(--ink);border-radius:10px;
-  padding:13px 16px;transition:border-color .2s ease;width:100%;
-}
-.form input:focus,.form textarea:focus{outline:none;border-color:var(--accent-deep)}
-.form textarea{min-height:110px;resize:vertical}
-.form .err{font-size:13px;color:var(--danger);font-weight:700;display:none}
-.form .invalid input,.form .invalid textarea{border-color:var(--danger)}
-.form .invalid .err{display:block}
-.consent{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:var(--ink-3);font-weight:600;line-height:1.5;cursor:pointer}
-.consent input{width:18px;height:18px;margin-top:2px;accent-color:var(--accent-deep);flex:none;cursor:pointer}
-.consent.invalid{color:var(--danger)}
-.consent.invalid .consent-text{color:var(--danger)}
-.consent a{color:var(--accent-deep);font-weight:800;text-decoration:underline;text-underline-offset:3px}
-.form-success{display:none;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:40px 10px}
-.form-success svg{width:56px;height:56px;stroke:var(--accent-deep)}
-.form-success h3{font-size:20px;font-family:var(--font-body);font-weight:800}
-.form-success p{color:var(--ink-2);font-size:15px}
-.form.sent form{display:none}
-.form.sent .form-success{display:flex}
-
-/* ============ подвал ============ */
-footer{border-top:2px solid var(--ink);padding:44px 0;background:var(--ink)}
-footer .logo, footer .logo b{color:var(--paper)}
-footer .logo b{color:var(--accent)}
-.footer-in{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-.footer-in .nav{margin-left:auto}
-.footer-in .nav a{color:oklch(0.8 0.02 80);font-size:13.5px}
-.footer-in .nav a:hover{color:var(--accent)}
-.copy{color:oklch(0.72 0.02 70);font-size:13.5px}
-.legal{
-  width:100%;color:oklch(0.72 0.02 70);font-size:12.5px;line-height:1.6;
-  border-top:1px dashed oklch(0.72 0.02 70 / .4);padding-top:16px;
-}
-.legal a{color:oklch(0.8 0.02 80);text-decoration:underline;text-underline-offset:3px}
-
-/* ============ модальное окно ============ */
-.modal{
-  position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;
-  background:oklch(0.26 0.025 45 / .55);padding:24px;
-}
-.modal.open{display:flex}
-.modal-box{
-  background:var(--card);border:2px solid var(--ink);border-radius:20px;
-  max-width:720px;width:100%;max-height:82vh;overflow-y:auto;
-  padding:34px 32px;position:relative;box-shadow:12px 12px 0 oklch(0.26 0.025 45 / .3);
-}
-.modal-box h2{font-size:22px;margin-bottom:18px}
-.modal-box h3{font-size:16px;font-family:var(--font-body);font-weight:800;margin:20px 0 8px}
-.modal-box p,.modal-box li{font-size:14px;color:var(--ink-2);line-height:1.65}
-.modal-box ul{padding-left:20px;display:flex;flex-direction:column;gap:6px;margin-top:6px}
-.modal-close{
-  position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;
-  border:2px solid var(--ink);background:var(--paper);display:flex;align-items:center;justify-content:center;
-  box-shadow:2px 2px 0 var(--ink);transition:transform .15s ease;
-}
-.modal-close:hover{transform:translate(-1px,-1px)}
-.modal-close svg{width:16px;height:16px;stroke:var(--ink)}
-
-/* ============ плавающие кнопки ============ */
-.to-top{
-  position:fixed;right:24px;bottom:88px;z-index:40;
-  width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);
-  background:var(--card);display:flex;align-items:center;justify-content:center;
-  box-shadow:3px 3px 0 var(--ink);
-  opacity:0;pointer-events:none;transition:opacity .25s ease, transform .15s ease;
-}
-.to-top.show{opacity:1;pointer-events:auto}
-.to-top:hover{transform:translate(-1px,-1px)}
-.to-top svg{width:18px;height:18px;stroke:var(--ink)}
-.tg-fab{
-  position:fixed;right:24px;bottom:24px;z-index:40;
-  width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);
-  background:var(--accent);display:flex;align-items:center;justify-content:center;
-  box-shadow:4px 4px 0 var(--ink);
-  transition:transform .15s ease;
-}
-.tg-fab:hover{transform:translate(-2px,-2px)}
-.tg-fab svg{width:24px;height:24px;fill:var(--ink)}
-
-/* ============ атмосфера ============ */
-.noise{
-  position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.06;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-}
-#glow{
-  position:fixed;z-index:1;width:520px;height:520px;border-radius:50%;
-  pointer-events:none;left:0;top:0;transform:translate(-50%,-50%);
-  background:radial-gradient(circle, oklch(0.6 0.2 45 / 0.1), transparent 65%);
-  opacity:0;transition:opacity .4s ease;
-}
-body:hover #glow{opacity:1}
-
-/* ============ появление ============ */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease, transform .6s ease}
-.reveal.in{opacity:1;transform:none}
-
-/* ============ адаптив ============ */
-@media (max-width:960px){
-  .hero-grid,.contact-grid,.chat-grid,.calc-grid{grid-template-columns:1fr;gap:44px}
-  .svc-grid,.cases-grid{grid-template-columns:repeat(2,1fr)}
-  .steps,.numbers-grid{grid-template-columns:repeat(2,1fr);row-gap:36px}
-  .hero{padding:150px 0 90px}
-  .calc-result{position:static}
-  .flow-card,.chat{transform:none}
-}
-@media (max-width:640px){
-  section{padding:72px 0}
-  .nav,.header-cta,.geo-tag{display:none}
-  .burger{display:flex}
-  .svc-grid,.cases-grid,.steps,.numbers-grid{grid-template-columns:1fr}
-  .hero-stats{gap:28px}
-  .form,.calc-box,.calc-result{padding:26px 22px}
-  .chat-log{min-height:240px}
-  .marquee{transform:none;margin:0}
-  .modal-box{padding:26px 20px}
-}
-@media (max-width:768px){
-  .hero h1{min-height:3.6em}
-}
-@media (max-width:400px){
-  .hero{padding-top:130px}
-  .hero-stats .num{font-size:24px}
-  .hero-actions .btn{width:100%;justify-content:center}
-}
-@media (hover:none){
-  #glow{display:none}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .reveal{opacity:1;transform:none}
-  html{scroll-behavior:auto}
-}
-</style>
+    /* reveal on scroll */
+    .rv{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.3,1)}
+    .rv.vis{opacity:1;transform:none}
+    @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.mq .tr{animation:none}}
+  </style>
 </head>
 <body>
 
-<div id="progress" aria-hidden="true"></div>
-<div class="noise" aria-hidden="true"></div>
-<div id="glow" aria-hidden="true"></div>
-
-<header class="site-header" id="site-header">
-  <div class="wrap header-in">
-    <a class="logo" href="#top" aria-label="Синапс34 — на главную">
-      <svg class="logo-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <rect x="2" y="2" width="28" height="28" rx="8" stroke="var(--accent-deep)" stroke-width="2"/>
-        <circle cx="11" cy="16" r="3" fill="var(--accent-deep)"/>
-        <circle cx="21" cy="10.5" r="2.4" fill="var(--accent-deep)"/>
-        <circle cx="21" cy="21.5" r="2.4" fill="var(--accent-deep)"/>
-        <path d="M13.5 14.5 18.8 11.7M13.5 17.5 18.8 20.3" stroke="var(--accent-deep)" stroke-width="1.6"/>
-      </svg>
-      Синапс<b>34</b>
-    </a>
-    <span class="geo-tag">Волгоград</span>
-    <nav class="nav" aria-label="Основная навигация">
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="pulse"></span>СИНАПС<b>34</b></a>
+    <nav>
       <a href="#services">Услуги</a>
-      <a href="#calc">Цены</a>
-      <a href="#demo">Демо ИИ</a>
-      <a href="#cases">Кейсы</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contact">Контакты</a>
+      <a href="#process">Этапы</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#ai">Демо ИИ</a>
+      <a href="#why">Почему мы</a>
+      <a href="#contacts">Контакты</a>
     </nav>
-    <a class="btn btn-primary header-cta" href="#contact">Обсудить проект</a>
-    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
+    <a class="cta" href="#contacts">Обсудить задачу</a>
   </div>
 </header>
 
-<nav class="mobile-menu" id="mobile-menu" aria-label="Мобильная навигация">
-  <a href="#services">Услуги</a>
-  <a href="#calc">Цены</a>
-  <a href="#demo">Демо ИИ</a>
-  <a href="#cases">Кейсы</a>
-  <a href="#faq">FAQ</a>
-  <a href="#contact">Контакты</a>
-</nav>
+<section class="hero" id="top">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="tag"><i></i>Волгоград · работаем по всей России</div>
+      <h1>Автоматизируем бизнес.<br/><span class="g">Подключаем интеллект.</span></h1>
+      <p class="lead">Строим системы, которые работают за вас: чат-боты, интеграции CRM и 1С, документооборот без рутины и ИИ-ассистенты, обученные на ваших данных.</p>
+      <div class="btns">
+        <a class="btn btn-a" href="#contacts">Получить аудит бесплатно</a>
+        <a class="btn btn-g" href="#ai">Попробовать ИИ-консультанта</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>40+</b><span>процессов автоматизировано</span></div>
+        <div class="stat"><b>×3</b><span>быстрее обработка заявок</span></div>
+        <div class="stat"><b>14 дн.</b><span>до первого результата</span></div>
+      </div>
+    </div>
+    <div class="term rv" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <pre id="term"></pre>
+    </div>
+  </div>
+</section>
 
-<main id="top">
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="n">/ 01 — Услуги</div>
+      <h2>Что мы внедряем</h2>
+      <p>Каждое решение — не «поставить софт», а убрать ручной труд и заставить данные работать на вас.</p>
+    </div>
+    <div class="grid3">
+      <div class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><path d="M9 11h.01M13 11h.01M17 11h.01"/></svg></div>
+        <h3>Чат-боты и ИИ-ассистенты</h3>
+        <p>Отвечают клиентам 24/7, квалифицируют лиды, записывают на услуги. Telegram, WhatsApp, сайт. Обучены на вашей базе знаний.</p>
+        <div class="pr">от 60 000 ₽ · запуск от 2 недель</div>
+      </div>
+      <div class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
+        <h3>Интеграции систем</h3>
+        <p>Связываем 1С, Битрикс24, amoCRM, телефонию, сайт и склад в один контур: заявки, счета и статусы двигаются сами.</p>
+        <div class="pr">от 80 000 ₽ · запуск от 3 недель</div>
+      </div>
+      <div class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13l2 2 4-4"/></svg></div>
+        <h3>Документы и отчёты</h3>
+        <p>Автоматическая генерация договоров, актов, КП и управленческой отчётности. Сверки за минуты вместо дней.</p>
+        <div class="pr">от 50 000 ₽ · запуск от 2 недель</div>
+      </div>
+      <div class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4 2 2 0 0 1 0 12 4 4 0 0 1-8 0 2 2 0 0 1 0-12 4 4 0 0 1 4-4z"/><path d="M12 6v12"/></svg></div>
+        <h3>Внедрение ИИ</h3>
+        <p>YandexGPT, GigaChat или локальные модели: обработка писем, анализ обращений, суммаризация документов с учётом 152-ФЗ.</p>
+        <div class="pr">от 90 000 ₽ · пилот от 3 недель</div>
+      </div>
+      <div class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-8"/></svg></div>
+        <h3>Аналитика и дашборды</h3>
+        <p>Единая картина бизнеса: воронка, маржинальность, загрузка команды. Данные собираются сами, решения принимаете вы.</p>
+        <div class="pr">от 60 000 ₽ · запуск от 2 недель</div>
+      </div>
+      <div class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+        <h3>Аудит процессов</h3>
+        <p>Находим, где бизнес теряет часы и деньги, и даём дорожную карту автоматизации с окупаемостью по каждому пункту.</p>
+        <div class="pr">бесплатно при заказе работ · 3–5 дней</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <!-- ===================== HERO ===================== -->
-  <section class="hero">
-    <canvas id="net" aria-hidden="true"></canvas>
-    <div class="wrap hero-grid">
+<section id="process" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="n">/ 02 — Как работаем</div>
+      <h2>От заявки до запуска</h2>
+    </div>
+    <div class="proc">
+      <div class="step rv"><h3>Знакомство и аудит</h3><p>Слушаем, смотрим процессы, считаем потери. Фиксируем, что автоматизировать в первую очередь.</p><span class="t">3–5 дней</span></div>
+      <div class="step rv"><h3>Прототип</h3><p>Собираем работающий каркас решения на ваших данных, чтобы вы увидели результат до оплаты основных работ.</p><span class="t">~14 дней</span></div>
+      <div class="step rv"><h3>Внедрение</h3><p>Подключаем интеграции, обучаем ИИ, переносим на ваши серверы или в облако. Параллельно обучаем команду.</p><span class="t">2–4 недели</span></div>
+      <div class="step rv"><h3>Поддержка</h3><p>Следим за метриками, дорабатываем сценарии, расширяем систему по мере роста вашего бизнеса.</p><span class="t">ежемесячно</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="n">/ 03 — Калькулятор</div>
+      <h2>Сколько стоит ваша автоматизация</h2>
+      <p>Соберите набор решений и примерьте бюджет. Точную смету зафиксируем после короткой консультации.</p>
+    </div>
+    <div class="calc rv">
       <div>
-        <span class="tag"><span class="dot"></span>ИТ-автоматизация и ИИ · Волгоград</span>
-        <h1 id="hero-title">Бизнес, который <span class="hl" id="typer">работает без рутины</span><span class="caret" aria-hidden="true"></span></h1>
-        <p class="lead">Аудируем процессы, убираем рутину и внедряем искусственный интеллект: ИИ-ассистенты, чат-боты, интеграции и аналитика. Команда занимается делом — операционкой занимаемся мы.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#contact">Получить консультацию
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="btn btn-ghost" href="#calc">Рассчитать стоимость</a>
+        <h3>Что нужно внедрить</h3>
+        <div class="chips" id="chips">
+          <span class="chip" data-p="60000" data-w="2">Чат-бот / ИИ-ассистент</span>
+          <span class="chip" data-p="80000" data-w="3">Интеграция CRM / 1С</span>
+          <span class="chip" data-p="50000" data-w="2">Документы и отчёты</span>
+          <span class="chip" data-p="90000" data-w="3">Внедрение ИИ</span>
+          <span class="chip" data-p="60000" data-w="2">Дашборды и аналитика</span>
+          <span class="chip" data-p="40000" data-w="1" data-on="1">Аудит процессов</span>
         </div>
-        <div class="hero-stats">
-          <div><div class="num">−70%</div><div class="lbl">рутинных операций у клиентов</div></div>
-          <div><div class="num">3×</div><div class="lbl">быстрее обработка заявок</div></div>
-          <div><div class="num">от 14 дней</div><div class="lbl">запуск первого прототипа</div></div>
-        </div>
+        <h3>Масштаб компании</h3>
+        <input class="rng" type="range" id="scale" min="1" max="50" value="8" />
+        <div class="row-b"><span id="scale-l">8 сотрудников</span><span>1 – 50</span></div>
       </div>
-      <div class="flow-card" aria-label="Пример автоматизированного процесса">
-        <header><i></i><i></i><i></i></header>
-        <div class="flow-row">
-          <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></span>
-          <div><b>Заявка из Telegram</b><span>клиент написал в чат компании</span></div>
-          <span class="ok">получено</span>
-        </div>
-        <div class="flow-arrow" aria-hidden="true">↓</div>
-        <div class="flow-row">
-          <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></span>
-          <div><b>ИИ классифицирует запрос</b><span>определяет тему и приоритет</span></div>
-          <span class="ok">0,8 сек</span>
-        </div>
-        <div class="flow-arrow" aria-hidden="true">↓</div>
-        <div class="flow-row">
-          <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg></span>
-          <div><b>Создана задача в CRM</b><span>назначен ответственный менеджер</span></div>
-          <span class="ok">готово</span>
-        </div>
-        <div class="flow-arrow" aria-hidden="true">↓</div>
-        <div class="flow-row">
-          <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4 12 14l-3-3"/></svg></span>
-          <div><b>Клиент получил ответ</b><span>без участия оператора</span></div>
-          <span class="ok">24/7</span>
-        </div>
+      <div class="sum">
+        <div class="lbl">Ориентир бюджета</div>
+        <div class="val" id="sum">40 000 ₽</div>
+        <div class="sub" id="sum-sub">Срок запуска: ~1 неделя</div>
+        <div class="rng-note">* Не публичная оферта. Итог зависит от глубины интеграций.</div>
+        <a class="btn btn-a" href="#contacts" style="margin-top:14px;justify-content:center">Зафиксировать смету</a>
       </div>
-    </div>
-  </section>
-
-  <!-- ===================== БЕГУЩАЯ СТРОКА ===================== -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track" id="marquee-track">
-      <span>Python</span><span>n8n</span><span>FastAPI</span><span>PostgreSQL</span><span>Telegram API</span><span>Битрикс24</span><span>amoCRM</span><span>1С (обмен по API)</span><span>YandexGPT</span><span>GigaChat</span><span>Ollama (локальные LLM)</span><span>Docker</span>
     </div>
   </div>
+</section>
 
-  <!-- ===================== УСЛУГИ ===================== -->
-  <section id="services">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-tag">Услуги</span>
-        <h2>Что мы <span class="mark">автоматизируем</span></h2>
-        <p class="lead">От разового скрипта до полноценной ИИ-системы: находим узкие места и закрываем их технологиями.</p>
-      </div>
-      <div class="svc-grid">
-        <article class="svc reveal">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
-          <h3>Аудит процессов</h3>
-          <p>Изучаем, как устроены операции в компании, и находим точки, где автоматизация даст максимальный эффект.</p>
-          <ul><li>Карта процессов и метрик</li><li>Оценка эффекта в деньгах</li><li>Дорожная карта внедрения</li></ul>
-        </article>
-        <article class="svc reveal">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></span>
-          <h3>Автоматизация рутины</h3>
-          <p>Роботизируем повторяющиеся операции: документы, отчёты, выгрузки, сверки — без ошибок и выходных.</p>
-          <ul><li>RPA-сценарии и скрипты</li><li>Синхронизация данных</li><li>Автоотчётность</li></ul>
-        </article>
-        <article class="svc reveal">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
-          <h3>ИИ-ассистенты и чат-боты</h3>
-          <p>Обученные на ваших данных ассистенты: отвечают клиентам, консультируют сотрудников, берут на себя первую линию.</p>
-          <ul><li>Боты в Telegram и WhatsApp</li><li>База знаний компании</li><li>Передача сложных кейсов человеку</li></ul>
-        </article>
-        <article class="svc reveal">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
-          <h3>Интеграции CRM и ERP</h3>
-          <p>Связываем учётные системы, телефонию, почту и мессенджеры в единый контур без двойного ввода данных.</p>
-          <ul><li>1С, Битрикс24, amoCRM</li><li>API и вебхуки</li><li>Миграция данных</li></ul>
-        </article>
-        <article class="svc reveal">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg></span>
-          <h3>Аналитика и BI</h3>
-          <p>Дашборды в реальном времени: выручка, воронка, загрузка команды — решения на основе цифр, а не интуиции.</p>
-          <ul><li>Сквозная аналитика</li><li>Автообновляемые отчёты</li><li>Алерты по ключевым метрикам</li></ul>
-        </article>
-        <article class="svc reveal">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4c2.5.5 4 2.5 4 5a5 5 0 0 1-2 4 5 5 0 0 1-2 5H8a5 5 0 0 1-2-5 5 5 0 0 1-2-4c0-2.5 1.5-4.5 4-5a4 4 0 0 1 4-4z"/><path d="M9 22h6"/></svg></span>
-          <h3>Внедрение ИИ в процессы</h3>
-          <p>Генерация документов, обработка писем, распознавание сканов, интеллектуальный поиск по архиву — там, где это реально экономит время.</p>
-          <ul><li>YandexGPT, GigaChat, локальные LLM</li><li>Контроль качества ответов</li><li>Обучение команды</li></ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== ПРОЦЕСС ===================== -->
-  <section class="process" id="process">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-tag">Процесс</span>
-        <h2>Как мы работаем</h2>
-        <p class="lead">Прозрачный процесс без «чёрных ящиков»: вы видите результат каждого этапа до старта следующего.</p>
-      </div>
-      <div class="steps">
-        <div class="step reveal">
-          <h3>Аудит и метрики</h3>
-          <p>Погружаемся в процессы, считаем стоимость ручного труда и выбираем, что автоматизировать в первую очередь.</p>
-        </div>
-        <div class="step reveal">
-          <h3>Прототип за 14 дней</h3>
-          <p>Собираем работающий MVP на реальных данных, чтобы вы проверили пользу до полномасштабного бюджета.</p>
-        </div>
-        <div class="step reveal">
-          <h3>Внедрение и интеграция</h3>
-          <p>Разворачиваем решение в вашем контуре, подключаем CRM, учётные системы и мессенджеры, обучаем сотрудников.</p>
-        </div>
-        <div class="step reveal">
-          <h3>Поддержка и развитие</h3>
-          <p>Мониторим метрики, дорабатываем сценарии и масштабируем автоматизацию на новые отделы.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== ЦИФРЫ ===================== -->
-  <section id="numbers">
-    <div class="wrap">
-      <div class="numbers-grid">
-        <div class="number-card reveal"><div class="v" data-count="70" data-prefix="−" data-suffix="%">−70%</div><div class="t">рутинных операций убираем в среднем за первый проект</div></div>
-        <div class="number-card reveal"><div class="v" data-count="3" data-suffix="×">3×</div><div class="t">ускорение обработки входящих заявок и обращений</div></div>
-        <div class="number-card reveal"><div class="v" data-count="6" data-suffix=" мес.">6 мес.</div><div class="t">средний срок окупаемости внедрения у наших клиентов</div></div>
-        <div class="number-card reveal"><div class="v" data-count="24" data-suffix="/7">24/7</div><div class="t">работают наши ИИ-ассистенты — без больничных и отпусков</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== КАЛЬКУЛЯТОР ===================== -->
-  <section id="calc" class="process">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-tag">Цены</span>
-        <h2>Прикиньте <span class="mark">бюджет</span> за минуту</h2>
-        <p class="lead">Отметьте, что нужно автоматизировать, — покажем ориентировочный диапазон стоимости и сроков. Точную смету зафиксируем после короткого аудита.</p>
-      </div>
-      <div class="calc-grid">
-        <div class="calc-box reveal">
-          <div>
-            <h3 style="margin-bottom:14px">Что автоматизируем</h3>
-            <div class="chips" id="calc-services">
-              <button class="chip" data-min="60" data-max="120">Чат-бот / ИИ-ассистент</button>
-              <button class="chip" data-min="80" data-max="180">Интеграция CRM / 1С</button>
-              <button class="chip" data-min="50" data-max="120">Документы и отчёты</button>
-              <button class="chip" data-min="70" data-max="150">Аналитика и дашборды</button>
-              <button class="chip" data-min="60" data-max="140">Обработка заявок и писем ИИ</button>
-              <button class="chip" data-min="30" data-max="60">Аудит процессов</button>
-            </div>
-          </div>
-          <div>
-            <h3 style="margin-bottom:14px">Сколько сотрудников затронет</h3>
-            <div class="chips" id="calc-size">
-              <button class="chip on" data-k="1">1–5</button>
-              <button class="chip" data-k="1.3">6–20</button>
-              <button class="chip" data-k="1.7">21–100</button>
-              <button class="chip" data-k="2.3">100+</button>
-            </div>
-          </div>
-        </div>
-        <div class="calc-result reveal">
-          <span class="lbl">Предварительная оценка</span>
-          <div class="sum" id="calc-sum">от 30 000 ₽</div>
-          <div class="term" id="calc-term">Срок запуска: 1–2 недели</div>
-          <p class="note">Оценка ориентировочная: точную смету составим после бесплатной консультации — часть задач часто закрывается готовыми инструментами и стоит заметно дешевле.</p>
-          <a class="btn btn-primary" href="#contact" id="calc-cta" style="justify-content:center">Обсудить расчёт</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== ДЕМО-ЧАТ ===================== -->
-  <section id="demo">
-    <div class="wrap chat-grid">
-      <div class="chat-copy reveal">
-        <span class="sec-tag" style="margin-bottom:14px">Демо</span>
-        <h2>Пообщайтесь с нашим <span class="mark">ИИ</span></h2>
-        <p class="lead">Это упрощённая демонстрация ассистента, которого мы можем обучить на базе знаний вашей компании. Спросите его о ценах, сроках, интеграциях с 1С и Битрикс24 — или напишите своими словами.</p>
-        <div class="chat-points">
-          <div>Отвечает на основе утверждённой базы знаний</div>
-          <div>Передаёт сложные вопросы живому специалисту</div>
-          <div>Работает 24/7 в Telegram, WhatsApp и на сайте</div>
-        </div>
-      </div>
-      <div class="chat reveal" id="chat">
-        <div class="chat-head">
-          <span class="av"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4c2.5.5 4 2.5 4 5a5 5 0 0 1-2 4 5 5 0 0 1-2 5H8a5 5 0 0 1-2-5 5 5 0 0 1-2-4c0-2.5 1.5-4.5 4-5a4 4 0 0 1 4-4z"/><path d="M9 22h6"/></svg></span>
-          <div><b>Ассистент Синапс34</b><span>онлайн, отвечает мгновенно</span></div>
-        </div>
-        <div class="chat-log" id="chat-log" aria-live="polite"></div>
-        <div class="chat-quick" id="chat-quick">
-          <button data-q="Чем вы занимаетесь?">Чем вы занимаетесь?</button>
-          <button data-q="Сколько стоит автоматизация?">Сколько это стоит?</button>
-          <button data-q="Как быстро вы запускаете проекты?">Как быстро запуститесь?</button>
-          <button data-q="Интегрируете ли вы 1С и Битрикс24?">Интеграции с 1С и Битрикс24</button>
-          <button data-q="Как с вами связаться?">Как с вами связаться?</button>
-        </div>
-        <div class="chat-cta">
-          <button type="button" id="chat-handoff">Передать задачу специалисту</button>
-        </div>
-        <form class="chat-input" id="chat-form">
-          <input type="text" id="chat-in" placeholder="Напишите сообщение..." autocomplete="off" aria-label="Сообщение ассистенту">
-          <button type="submit" aria-label="Отправить">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
-          </button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== КЕЙСЫ ===================== -->
-  <section id="cases" class="process">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-tag">Кейсы</span>
-        <h2>Результаты в цифрах</h2>
-        <p class="lead">Несколько типовых проектов — под NDA показываем детали на встрече.</p>
-      </div>
-      <div class="cases-grid">
-        <article class="case reveal">
-          <span class="field">Логистика</span>
-          <h3>Диспетчер на базе ИИ</h3>
-          <div class="flow-mini" aria-label="Схема решения">
-            <div class="fm-row"><span class="fm">Telegram/WhatsApp</span><span class="fm-arr">→</span><span class="fm hl">ИИ-классификатор</span></div>
-            <div class="fm-row"><span class="fm hl">Проверка рейсов</span><span class="fm-arr">→</span><span class="fm">Накладная в 1С</span><span class="fm-arr">→</span><span class="fm">Диспетчер</span></div>
-          </div>
-          <p>Ассистент принимает заявки в мессенджерах, сверяет рейсы, заполняет накладные и эскалирует спорные ситуации диспетчеру.</p>
-          <div class="res"><b>−65%</b><span>времени на обработку заявки, ошибки в документах исчезли</span></div>
-        </article>
-        <article class="case reveal">
-          <span class="field">Ритейл</span>
-          <h3>Сквозная аналитика сети</h3>
-          <div class="flow-mini" aria-label="Схема решения">
-            <div class="fm-row"><span class="fm">Кассы и склад</span><span class="fm-arr">+</span><span class="fm">Реклама</span><span class="fm-arr">→</span><span class="fm hl">Сбор данных</span></div>
-            <div class="fm-row"><span class="fm hl">PostgreSQL</span><span class="fm-arr">→</span><span class="fm">Дашборд</span><span class="fm-arr">→</span><span class="fm">Закупки и маркетинг</span></div>
-          </div>
-          <p>Объединили данные касс, склада и рекламы в единый дашборд: закупки и маркетинг теперь планируются по живым цифрам.</p>
-          <div class="res"><b>+18%</b><span>к марже за счёт точечных закупок и отключения лишнего рекламного бюджета</span></div>
-        </article>
-        <article class="case reveal">
-          <span class="field">Услуги</span>
-          <h3>ИИ на первой линии поддержки</h3>
-          <div class="flow-mini" aria-label="Схема решения">
-            <div class="fm-row"><span class="fm">Клиент в Telegram</span><span class="fm-arr">→</span><span class="fm hl">Бот + база знаний</span></div>
-            <div class="fm-row"><span class="fm hl">Ответ из регламента</span><span class="fm-arr">→</span><span class="fm">Сложный кейс</span><span class="fm-arr">→</span><span class="fm">Оператор</span></div>
-          </div>
-          <p>Чат-бот с базой знаний компании отвечает клиентам круглосуточно, а операторы занимаются только сложными обращениями.</p>
-          <div class="res"><b>82%</b><span>обращений закрывается без участия оператора</span></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== FAQ ===================== -->
-  <section id="faq" class="process" style="border-top:2px solid var(--ink)">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-tag">FAQ</span>
-        <h2>Частые вопросы</h2>
-      </div>
-      <div class="faq-list">
-        <details class="reveal">
-          <summary>С чего начать, если непонятно, что именно автоматизировать?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="ans">С бесплатной консультации и аудита: за 1–2 недели разбираем ключевые процессы, считаем стоимость ручного труда и предлагаем дорожную карту с приоритетами. Платите только за внедрение, а не за «исследования».</div>
-        </details>
-        <details class="reveal">
-          <summary>Нужно ли менять текущие системы — 1С, CRM, телефонию?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="ans">Нет. Мы строим над текущим ландшафтом: связываем системы через API и вебхуки, а где интеграций нет — работаем через RPA. Замену учётных систем предлагаем только тогда, когда она реально оправдана.</div>
-        </details>
-        <details class="reveal">
-          <summary>Насколько безопасны наши данные и соответствуете ли вы 152-ФЗ?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="ans">Полностью работаем в рамках 152-ФЗ «О персональных данных». Инфраструктура размещается на серверах в РФ (Selectel, Timeweb Cloud), с ИИ используем YandexGPT и GigaChat с российским хранением данных либо локальные модели (Ollama) в контуре заказчика — данные не покидают страну и не передаются зарубежным сервисам. NDA подписываем до старта работ, все доступы оформляются официально.</div>
-        </details>
-        <details class="reveal">
-          <summary>Сколько стоит автоматизация и когда она окупится?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="ans">Пилотные проекты начинаются от 30 тысяч рублей и показывают эффект за 2–4 недели. На этапе аудита считаем экономический эффект в рублях: в среднем внедрения окупаются за 3–6 месяцев.</div>
-        </details>
-        <details class="reveal">
-          <summary>А если ИИ-ассистент ответит клиенту что-то не то?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="ans">Ассистент работает только на утверждённой базе знаний, а спорные и нестандартные вопросы автоматически передаются сотруднику. Качество ответов контролируем регулярными проверками и доработкой сценариев.</div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== КОНТАКТЫ ===================== -->
-  <section id="contact">
-    <div class="wrap contact-grid">
-      <div class="contact-info reveal">
-        <span class="sec-tag" style="margin-bottom:14px">Контакты</span>
-        <h2 style="margin-bottom:18px">Обсудим ваш <span class="mark">проект?</span></h2>
-        <p class="lead">Расскажите о задаче — за 30 минут созвона предложим, как её решить, и назовём сроки и бюджет. Бесплатно и без обязательств.</p>
-        <div class="contact-lines">
-          <a href="https://t.me/synapse34_bot?start=site_contact" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
-            <span>Telegram — отвечаем быстрее всего</span>
-          </a>
-          <a href="tel:+79050639669">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
-            <span>+7 (905) 063-96-69 · Тимур</span>
-          </a>
-          <a href="mailto:timfarazi@mail.ru">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 6 10-6"/></svg>
-            <span>timfarazi@mail.ru</span>
-          </a>
-          <a href="https://wa.me/79050639669" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5 8.38 8.38 0 0 1 8.5 8.5z"/></svg>
-            <span>WhatsApp<span class="sub">дополнительный канал связи</span></span>
-          </a>
-          <a href="#contact" id="addr-line">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>г. Волгоград · работаем по всей России онлайн</span>
-          </a>
-        </div>
-      </div>
-      <div class="form reveal" id="form-wrap">
-        <form id="contact-form" novalidate>
-          <label>Ваше имя
-            <input type="text" name="name" id="f-name" autocomplete="name" placeholder="Как к вам обращаться">
-            <span class="err">Укажите имя — минимум 2 символа.</span>
-          </label>
-          <label>Телефон или email
-            <input type="text" name="contact" id="f-contact" autocomplete="email" placeholder="+7 ... или name@company.ru">
-            <span class="err">Введите корректный телефон или email.</span>
-          </label>
-          <label>О задаче
-            <textarea name="message" id="f-message" placeholder="Например: менеджеры тратят 3 часа в день на перенос заявок из почты в CRM..."></textarea>
-            <span class="err">Пара предложений о задаче поможет подготовиться к созвону.</span>
-          </label>
-          <label class="consent" id="consent-label">
-            <input type="checkbox" id="f-consent">
-            <span class="consent-text">Я согласен на обработку персональных данных в соответствии с <a href="#" class="policy-link">Политикой конфиденциальности</a></span>
-          </label>
-          <span class="err" id="consent-err" style="display:none">Для отправки заявки нужно согласие на обработку персональных данных.</span>
-          <button class="btn btn-primary" type="submit" style="justify-content:center">Отправить заявку</button>
-          <p style="font-size:12.5px;color:var(--ink-3);text-align:center">Заявка отправляется напрямую Тимуру — свяжемся в течение 15 минут в рабочее время.</p>
-        </form>
-        <div class="form-success" id="form-success" role="status">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 2.7 2.7L16 9.5"/></svg>
-          <h3>Заявка принята</h3>
-          <p>Спасибо! Мы свяжемся с вами в течение 15 минут в рабочее время. Хотите ускорить ответ — продублируйте заявку в Telegram.</p>
-          <a class="btn btn-primary" id="tg-duplicate" href="#" target="_blank" rel="noopener" style="justify-content:center">Дублировать в Telegram</a>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap footer-in">
-    <a class="logo" href="#top" aria-label="Синапс34 — наверх">
-      <svg class="logo-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <rect x="2" y="2" width="28" height="28" rx="8" stroke="var(--accent)" stroke-width="2"/>
-        <circle cx="11" cy="16" r="3" fill="var(--accent)"/>
-        <circle cx="21" cy="10.5" r="2.4" fill="var(--accent)"/>
-        <circle cx="21" cy="21.5" r="2.4" fill="var(--accent)"/>
-        <path d="M13.5 14.5 18.8 11.7M13.5 17.5 18.8 20.3" stroke="var(--accent)" stroke-width="1.6"/>
-      </svg>
-      Синапс<b>34</b>
-    </a>
-    <span class="copy">© <span id="year">2026</span> Синапс34 · г. Волгоград · +7 (905) 063-96-69 · timfarazi@mail.ru</span>
-    <nav class="nav" aria-label="Навигация в подвале">
-      <a href="#services">Услуги</a>
-      <a href="#calc">Цены</a>
-      <a href="#contact">Контакты</a>
-    </nav>
-    <p class="legal">Самозанятый (НПД) Фарази Т. А. · ИНН 340347381067 · Работаем по договору с юрлицами и ИП · <a href="#" class="policy-link">Политика конфиденциальности</a></p>
-  </div>
-</footer>
-
-<!-- ===================== МОДАЛЬНОЕ ОКНО: ПОЛИТИКА ===================== -->
-<div class="modal" id="policy-modal" role="dialog" aria-modal="true" aria-labelledby="policy-title">
-  <div class="modal-box">
-    <button class="modal-close" id="policy-close" aria-label="Закрыть">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-    </button>
-    <h2 id="policy-title">Политика обработки персональных данных</h2>
-    <p>Настоящая Политика разработана в соответствии с Федеральным законом № 152-ФЗ «О персональных данных» и определяет порядок обработки персональных данных посетителей сайта Синапс34.</p>
-    <h3>1. Оператор</h3>
-    <p>Оператор персональных данных: самозанятый Фарази Тимур Аминович (ИНН 340347381067, налог на профессиональный доход), г. Волгоград. Контакт: timfarazi@mail.ru, +7 (905) 063-96-69.</p>
-    <h3>2. Состав обрабатываемых данных</h3>
-    <ul>
-      <li>имя (или обращение, указанное в форме);</li>
-      <li>номер телефона и/или адрес электронной почты;</li>
-      <li>текст заявки, содержащий описание задачи.</li>
-    </ul>
-    <h3>3. Цели обработки</h3>
-    <p>Персональные данные обрабатываются исключительно для связи по оставленной заявке: консультации, подготовки предложения и заключения договора. Иные цели обработки не предусмотрены.</p>
-    <h3>4. Правовые основания</h3>
-    <p>Обработка осуществляется на основании согласия субъекта персональных данных, выраженного установкой соответствующего флажка в форме заявки.</p>
-    <h3>5. Хранение и защита</h3>
-    <p>Данные хранятся на территории Российской Федерации и не передаются третьим лицам, за исключением случаев, предусмотренных законодательством РФ. Принимаются организационные и технические меры: ограничение доступа, передача по защищённым каналам, удаление данных по достижении целей обработки.</p>
-    <h3>6. Права субъекта</h3>
-    <p>Вы вправе в любой момент отозвать согласие, запросить уточнение, блокирование или удаление своих данных, направив запрос на timfarazi@mail.ru.</p>
-    <h3>7. Cookies и аналитика</h3>
-    <p>Сайт не использует сторонние системы аналитики и рекламные трекеры. Технические cookie могут применяться браузером для корректной работы страниц.</p>
+<div class="mq" aria-hidden="true">
+  <div class="tr">
+    <span>ИИ-ассистент для клиники <i></i></span><span>Интеграция 1С и Битрикс24 <i></i></span><span>Бот записи для автосервиса <i></i></span><span>Автоотчёты для ритейла <i></i></span><span>Обработка заявок с Avito <i></i></span><span>Голосовой помощник отдела продаж <i></i></span>
+    <span>ИИ-ассистент для клиники <i></i></span><span>Интеграция 1С и Битрикс24 <i></i></span><span>Бот записи для автосервиса <i></i></span><span>Автоотчёты для ритейла <i></i></span><span>Обработка заявок с Avito <i></i></span><span>Голосовой помощник отдела продаж <i></i></span>
   </div>
 </div>
 
-<a class="to-top" id="to-top" href="#top" aria-label="Наверх">
-  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-</a>
-<a class="tg-fab" href="https://t.me/synapse34_bot?start=site_fab" target="_blank" rel="noopener" aria-label="Написать в Telegram">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.94 2a10 10 0 0 0-8.5 15.26L2 22l4.86-1.4A10 10 0 1 0 11.94 2zm5.8 6.8-1.97 9.3c-.15.65-.53.8-1.07.5l-2.66-1.96-1.28 1.24c-.14.14-.26.26-.53.26l.19-2.7 4.9-4.43c.21-.19-.05-.29-.33-.1l-6.05 3.8-2.6-.82c-.57-.18-.58-.57.12-.84l10.15-3.9c.47-.18.89.2.75.65z"/></svg>
+<section id="ai">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="n">/ 04 — Демо</div>
+      <h2>Поговорите с нашим ИИ</h2>
+      <p>Это упрощённый консультант, обученный на наших услугах. Такого же, но на ваших данных, мы ставим клиентам.</p>
+    </div>
+    <div class="demo rv">
+      <div class="chat">
+        <div class="hd"><i></i>Синапс34 · AI-консультант</div>
+        <div class="body" id="chat-body">
+          <div class="msg b">Здравствуйте! Спросите меня о ценах, сроках или о том, что можно автоматизировать в вашем бизнесе.</div>
+        </div>
+        <div class="inp">
+          <input id="chat-in" type="text" placeholder="Например: сколько стоит чат-бот?" autocomplete="off" />
+          <button id="chat-go" type="button">→</button>
+        </div>
+      </div>
+      <div class="demo-info">
+        <div class="li rv"><b>01</b><div><h4>Отвечает как сотрудник</h4><p>Понимает вопросы своими словами и отвечает по базе знаний, а не шаблонами.</p></div></div>
+        <div class="li rv"><b>02</b><div><h4>Собирает заявки</h4><p>Уточняет детали, оставляет контакт и передаёт менеджеру, пока клиент тёплый.</p></div></div>
+        <div class="li rv"><b>03</b><div><h4>Работает 24/7</h4><p>Не устаёт, не болеет, не забывает перезвонить. Каждое обращение фиксируется.</p></div></div>
+        <div class="li rv"><b>04</b><div><h4>Под контролем</h4><p>Сложные вопросы передаёт человеку. Данные храним в РФ в рамках 152-ФЗ.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="n">/ 05 — Почему Синапс34</div>
+      <h2>Инженеры, а не продавцы</h2>
+    </div>
+    <div class="why">
+      <div class="photo rv">
+        <svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#5eead4" stop-opacity=".55"/><stop offset="1" stop-color="#a78bfa" stop-opacity=".45"/>
+            </linearGradient>
+          </defs>
+          <g stroke="url(#pg)" stroke-width="1" fill="none" opacity=".5">
+            <path d="M0 380 Q100 300 200 350 T400 330"/><path d="M0 410 Q120 340 220 385 T400 365"/>
+            <circle cx="200" cy="170" r="92"/><circle cx="200" cy="170" r="120" opacity=".4"/>
+            <path d="M200 78 V40 M200 262 v38 M108 170 H70 M292 170 h38" opacity=".6"/>
+          </g>
+          <circle cx="200" cy="170" r="62" fill="url(#pg)" opacity=".28"/>
+          <text x="200" y="182" text-anchor="middle" font-family="'Unbounded',sans-serif" font-size="40" font-weight="800" fill="#eef2ff">ТК</text>
+          <g fill="#5eead4" opacity=".8">
+            <circle cx="120" cy="330" r="3"/><circle cx="290" cy="300" r="3"/><circle cx="240" cy="360" r="3"/><circle cx="80" cy="280" r="3"/>
+          </g>
+        </svg>
+        <div class="badge"><b>6+ лет</b>в автоматизации и интеграциях</div>
+      </div>
+      <div class="wlist">
+        <div class="witem rv"><b>›</b><div><h4>Сначала деньги, потом технологии</h4><p>Каждое решение считаем через окупаемость: сколько часов и рублей вернёт вам автоматизация.</p></div></div>
+        <div class="witem rv"><b>›</b><div><h4>Работаем по договору</h4><p>Юрлицо, ИП — как удобно. NDA подписываем до обсуждения деталей, доступы — по принципу минимум необходимого.</p></div></div>
+        <div class="witem rv"><b>›</b><div><h4>Не привязываем к себе</h4><p>Передаём документацию, исходники и админ-доступы. Хотите — поддерживаем дальше, хотите — работаете сами.</p></div></div>
+        <div class="witem rv"><b>›</b><div><h4>Говорим по-человечески</h4><p>Без «парадигм» и «модульных экосистем». Объясняем решения так, чтобы было понятно бухгалтеру и директору.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacts">
+  <div class="wrap">
+    <div class="sec-head rv" style="text-align:center;margin-inline:auto">
+      <div class="n">/ 06 — Контакты</div>
+      <h2>Обсудим вашу задачу?</h2>
+      <p>Оставьте заявку — в течение рабочего дня ответим с планом действий. Или просто позвоните.</p>
+    </div>
+    <div class="form-card rv">
+      <form id="lead-form" novalidate>
+        <div class="fld" id="w-name">
+          <label for="f-name">Ваше имя</label>
+          <input id="f-name" type="text" placeholder="Как к вам обращаться" />
+          <div class="err">Напишите имя — хотя бы как в мессенджере.</div>
+        </div>
+        <div class="fld" id="w-contact">
+          <label for="f-contact">Телефон или Telegram</label>
+          <input id="f-contact" type="text" placeholder="+7 ___ ___-__-__ или @username" />
+          <div class="err">Нужен телефон или ник в Telegram, чтобы связаться.</div>
+        </div>
+        <div class="fld" id="w-message">
+          <label for="f-message">Что хотите автоматизировать</label>
+          <textarea id="f-message" placeholder="Например: менеджеры вручную переносят заявки из почты в CRM…"></textarea>
+          <div class="err">Расскажите пару слов о задаче — этого хватит для старта.</div>
+        </div>
+        <label class="consent" id="w-consent">
+          <input type="checkbox" id="f-consent" />
+          <span>Согласен(на) на обработку персональных данных в соответствии с <a id="open-policy">политикой конфиденциальности</a></span>
+        </label>
+        <button class="btn btn-a" type="submit" style="width:100%;justify-content:center">Отправить заявку</button>
+      </form>
+      <div class="sent" id="form-sent">
+        <div class="ok-ic"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h3>Заявка принята</h3>
+        <p>Спасибо! Тимур свяжется с вами в течение рабочего дня.<br/>Можно продублировать заявку в Telegram — так быстрее.</p>
+        <a class="btn btn-g" id="tg-duplicate" href="https://t.me/synaps34_bot?start=site_form" target="_blank" rel="noopener">Дублировать в Telegram</a>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px" class="rv">
+      <p style="color:var(--mut);font-size:15px;margin-bottom:14px">Или сразу:</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn-g" href="tel:+79050639669">Позвонить: +7 (905) 063-96-69</a>
+        <a class="btn btn-g" href="mailto:timfarazi@mail.ru">Написать: timfarazi@mail.ru</a>
+          <a href="https://t.me/synaps34_bot?start=site_contact" target="_blank" rel="noopener">
+          <span class="btn btn-g" style="display:inline-flex">Telegram: @synaps34_bot</span>
+        </a>
+      </div>
+      <p style="color:#56618a;font-size:13px;margin-top:22px">г. Волгоград · работаем по всей России · ИНН 340347381067</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div class="c">
+        <h4>Синапс34</h4>
+        <span>ИТ-автоматизация и внедрение ИИ</span>
+        <span>Волгоград, Россия</span>
+      </div>
+      <div class="c">
+        <h4>Связь</h4>
+        <a href="tel:+79050639669">+7 (905) 063-96-69</a>
+        <a href="mailto:timfarazi@mail.ru">timfarazi@mail.ru</a>
+        <a href="https://t.me/synaps34_bot?start=site_footer" target="_blank" rel="noopener">Telegram: @synaps34_bot</a>
+      </div>
+      <div class="c">
+        <h4>Навигация</h4>
+        <a href="#services">Услуги</a>
+        <a href="#calc">Калькулятор</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+      <div class="c">
+        <h4>Документы</h4>
+        <a id="open-policy-2">Политика конфиденциальности</a>
+        <span>ИНН 340347381067</span>
+      </div>
+    </div>
+    <div class="f-bot">
+      <span>© 2026 Синапс34. Все права защищены.</span>
+      <span><a id="open-policy-3">152-ФЗ</a> · сделано с вниманием к деталям</span>
+    </div>
+  </div>
+</footer>
+
+<a class="tg-fab" href="https://t.me/synaps34_bot?start=site_fab" target="_blank" rel="noopener" aria-label="Написать в Telegram">
+  <svg viewBox="0 0 24 24"><path d="M9.04 15.94l-.38 5.36c.55 0 .79-.24 1.08-.52l2.6-2.48 5.38 3.94c.99.55 1.69.26 1.96-.9L23.9 3.6c.32-1.45-.52-2.02-1.48-1.66L1.7 9.9c-1.42.55-1.4 1.34-.24 1.7l5.3 1.65L18.94 5.5c.58-.38 1.1-.17.67.21L9.04 15.94z"/></svg>
 </a>
 
-<script type="module" src="./src/main.js"></script>
+<dialog id="policy">
+  <div class="p-head"><h3>Политика конфиденциальности</h3><button type="button" onclick="document.getElementById('policy').close()" aria-label="Закрыть">×</button></div>
+  <div class="p-body">
+    <p>Настоящая политика описывает, как ИП (ИНН 340347381067, г. Волгоград, далее — «Синапс34») обрабатывает персональные данные посетителей сайта в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».</p>
+    <h4>1. Какие данные собираем</h4>
+    <p>Имя, номер телефона, адрес электронной почты или ник в Telegram, а также содержание вашего обращения — только те данные, которые вы сами указываете в форме заявки или в переписке.</p>
+    <h4>2. Цели обработки</h4>
+    <p>Обработка заявок, консультации по услугам, подготовка коммерческих предложений. Мы не рассылаем спам и не передаём данные третьим лицам без вашего согласия.</p>
+    <h4>3. Хранение и защита</h4>
+    <p>Данные хранятся на серверах, расположенных на территории РФ, с ограничением доступа по принципу минимально необходимого. Передача ведётся по защищённым соединениям (HTTPS/TLS).</p>
+    <h4>4. Ваши права</h4>
+    <p>Вы можете запросить уточнение, блокирование или удаление своих данных в любой момент — по телефону +7 (905) 063-96-69 или письмом на timfarazi@mail.ru. Мы отвечаем в течение 10 рабочих дней.</p>
+  </div>
+</dialog>
+
+<script src="src/main.js"></script>
 </body>
 </html>
