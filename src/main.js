@@ -1,7 +1,7 @@
 // Синапс34 — интерактив сайта
 
 // ============ настройки (меняйте здесь) ============
-const TG_URL = "https://t.me/synapse34_bot";
+const TG_URL = "https://t.me/synapse34_bot?start=site_form";
 // Конечная точка приёма заявок (Cloudflare Worker / Telegram Bot API и т.п.).
 // Пока пусто — форма работает в fallback-режиме: заявка сохраняется локально
 // и предлагается продублировать её в Telegram.
@@ -353,7 +353,7 @@ form.addEventListener("submit", async (e) => {
   const payload = { name, contact, message, page: location.href, sentAt: new Date().toISOString() };
 
   // дублирование в Telegram доступно в любом случае
-  $("#tg-duplicate").href = `${TG_URL}?text=${encodeURIComponent(text)}`;
+  $("#tg-duplicate").href = TG_URL;
 
   if (WEBHOOK_URL) {
     try {
