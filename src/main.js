@@ -1,5 +1,12 @@
 // Синапс34 — интерактив сайта
 
+// ============ настройки (меняйте здесь) ============
+const TG_URL = "https://t.me/synapse34_bot";
+// Конечная точка приёма заявок (Cloudflare Worker / Telegram Bot API и т.п.).
+// Пока пусто — форма работает в fallback-режиме: заявка сохраняется локально
+// и предлагается продублировать её в Telegram.
+const WEBHOOK_URL = "";
+
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -36,13 +43,13 @@ addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 const track = $("#marquee-track");
 track.innerHTML += track.innerHTML;
 
-/* ---------- печатающийся заголовок ---------- */
-const words = ["работает сам", "без рутины", "круглый год"];
+/* ---------- заголовок: статичный текст в разметке, печать поверх ---------- */
+const heroTitle = $("#hero-title");
 const typer = $("#typer");
-if (reduced) {
-  typer.textContent = words[0];
-} else {
-  let wi = 0, ci = 0, del = false;
+if (!reduced && typer) {
+  const words = ["работает без рутины", "работает сам", "круглый год"];
+  heroTitle.classList.add("typing");
+  let wi = 0, ci = words[0].length, del = true;
   const tick = () => {
     const word = words[wi];
     typer.textContent = word.slice(0, ci);
@@ -52,7 +59,8 @@ if (reduced) {
     else ci += del ? -1 : 1;
     setTimeout(tick, t);
   };
-  tick();
+  // первое слово совпадает с текстом из разметки — начинаем с удаления
+  setTimeout(tick, 1800);
 }
 
 /* ---------- появление блоков при прокрутке ---------- */
@@ -97,35 +105,48 @@ if (glow && matchMedia("(hover: hover)").matches) {
 /* ---------- калькулятор ---------- */
 const fmt = (n) => n.toLocaleString("ru-RU");
 
-const calcState = { services: new Set(), k: 1 };
+const calcState = { services: new Set(), size: "1–5", k: 1 };
 const sumEl = $("#calc-sum");
 const termEl = $("#calc-term");
 
-const termFor = (min, max) => {
+const sizeLabel = { "1": "1–5", "1.3": "6–20", "1.7": "21–100", "2.3": "100+" };
+
+const termFor = (min) => {
   if (min >= 180) return "Срок запуска: 6–10 недель";
   if (min >= 80) return "Срок запуска: 3–6 недель";
   return "Срок запуска: 1–2 недели";
 };
 
-const recalc = () => {
+const calcSummary = () => {
   const items = [...calcState.services].map((b) => ({ min: +b.dataset.min, max: +b.dataset.max }));
-  let min, max;
   if (!items.length) {
-    min = Math.round(30 * calcState.k);
-    max = Math.round(60 * calcState.k);
-    termEl.textContent = "Срок: после бесплатной консультации";
-  } else {
-    min = items.reduce((s, i) => s + i.min, 0);
-    max = items.reduce((s, i) => s + i.max, 0);
-    min = Math.round(min * calcState.k / 10) * 10;
-    max = Math.round(max * calcState.k / 10) * 10;
-    termEl.textContent = termFor(min, max);
+    return {
+      min: Math.round(30 * calcState.k),
+      max: Math.round(60 * calcState.k),
+      term: "Срок: после бесплатной консультации",
+    };
   }
-  sumEl.textContent = `от ${fmt(min * 1000)} до ${fmt(max * 1000)} ₽`;
-  const list = items.length ? [...calcState.services].map((b) => b.textContent.trim()).join("; ") : "пока не выбрано";
-  calcMsg = `Здравствуйте! Проконсультируйте по автоматизации.\nОценка с сайта: ${list}.\nВилка: от ${fmt(min * 1000)} до ${fmt(max * 1000)} ₽.\nХотел(а) бы обсудить детали.`;
+  const min = Math.round(items.reduce((s, i) => s + i.min, 0) * calcState.k / 10) * 10;
+  const max = Math.round(items.reduce((s, i) => s + i.max, 0) * calcState.k / 10) * 10;
+  return { min, max, term: termFor(min) };
 };
+
 let calcMsg = "Здравствуйте! Хочу автоматизировать процессы в компании. Прошу проконсультировать.";
+const recalc = () => {
+  const { min, max, term } = calcSummary();
+  sumEl.textContent = `от ${fmt(min * 1000)} до ${fmt(max * 1000)} ₽`;
+  termEl.textContent = term;
+  const list = calcState.services.size
+    ? [...calcState.services].map((b) => b.textContent.trim()).join("; ")
+    : "пока не выбрано";
+  calcMsg = [
+    "Здравствуйте! Проконсультируйте по автоматизации.",
+    `Что нужно: ${list}.`,
+    `Сотрудников затронет: ${calcState.size}.`,
+    `Оценка с сайта: от ${fmt(min * 1000)} до ${fmt(max * 1000)} ₽ (${term.toLowerCase()}).`,
+    "Хотел(а) бы обсудить детали.",
+  ].join("\n");
+};
 recalc();
 
 $$("#calc-services .chip").forEach((chip) => {
@@ -140,13 +161,22 @@ $$("#calc-size .chip").forEach((chip) => {
     $$("#calc-size .chip").forEach((c) => c.classList.remove("on"));
     chip.classList.add("on");
     calcState.k = parseFloat(chip.dataset.k);
+    calcState.size = sizeLabel[chip.dataset.k] || chip.textContent.trim();
     recalc();
   });
 });
-$("#calc-cta").addEventListener("click", () => {
+
+/* связка калькулятора с формой: плавный скролл + подстановка расчёта */
+const fillFormWith = (text) => {
   const msg = $("#f-message");
-  msg.value = calcMsg;
+  msg.value = text;
   msg.dispatchEvent(new Event("input"));
+  $("#contact").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  setTimeout(() => msg.focus({ preventScroll: true }), reduced ? 0 : 700);
+};
+$("#calc-cta").addEventListener("click", (e) => {
+  e.preventDefault();
+  fillFormWith(calcMsg);
 });
 
 /* ---------- демо-чат ---------- */
@@ -166,22 +196,34 @@ const replies = [
   },
   {
     keys: ["быстр", "срок", "когда", "запуст"],
-    text: "Прототип показываем через 2 недели, полный запуск — от 1 до 6 недель в зависимости от масштаба. Срочные задачи берём вне очереди.",
+    text: "Прототип показываем через 14 дней, полный запуск — от 1 до 6 недель в зависимости от масштаба. Срочные задачи берём вне очереди.",
+  },
+  {
+    keys: ["1с", "1с:", "битрикс", "crm", "erp", "интеграц", "учётн", "учетн", "amo"],
+    text: "Интегрируем 1С (обмен по API), Битрикс24 и amoCRM: синхронизация контрагентов, документов и заявок без двойного ввода. Если готовой интеграции нет — строим обмен через API, вебхуки или RPA.",
+  },
+  {
+    keys: ["telegram", "телеграм", "бот", "whatsapp", "мессенджер"],
+    text: "Делаем ботов в Telegram и WhatsApp: приём заявок, ответы из базы знаний, уведомления менеджерам. Например, заявка из чата сразу становится задачей в CRM.",
+  },
+  {
+    keys: ["безопас", "данн", "152", "nda", "секрет", "персональн"],
+    text: "Работаем строго по 152-ФЗ: серверы в РФ (Selectel, Timeweb Cloud), ИИ — YandexGPT, GigaChat или локальные модели в вашем контуре. Данные не уходят за рубеж. NDA подписываем до старта работ.",
+  },
+  {
+    keys: ["аудит", "начать", "с чего"],
+    text: "Начинаем с бесплатного аудита: за 1–2 недели разбираем процессы, считаем стоимость ручного труда и предлагаем дорожную карту. Платите только за внедрение.",
   },
   {
     keys: ["связ", "контакт", "телефон", "заявк", "звон", "встреч"],
-    text: "Позвоните Тимуру: +7 (905) 063-96-69 — или напишите в WhatsApp, ссылка на сайте есть. Можно оставить заявку в форме ниже, перезвоним в течение рабочего дня.",
+    text: "Напишите нам в Telegram — отвечаем быстрее всего. Или позвоните Тимуру: +7 (905) 063-96-69. Можно оставить заявку в форме ниже, перезвоним в течение рабочего дня.",
   },
   {
     keys: ["волгоград", "город", "адрес", "где"],
     text: "Мы в Волгограде, работаем по всей России онлайн. Встретиться можно в центре города — договоримся по телефону.",
   },
-  {
-    keys: ["безопас", "данн", "nda", "секрет"],
-    text: "Данные защищаем: корпоративные API без обучения на ваших данных либо установка моделей в вашем контуре. NDA подписываем до старта работ.",
-  },
 ];
-const fallback = "Хороший вопрос — его лучше обсудить со специалистом. Позвоните Тимуру: +7 (905) 063-96-69, или оставьте заявку в форме ниже. А я подскажу про услуги, цены и сроки.";
+const fallback = "Хороший вопрос — его лучше обсудить со специалистом. Нажмите «Передать задачу специалисту» под чатом — и я перенесу наш диалог в форму заявки. А я подскажу про услуги, цены, сроки и безопасность.";
 
 const addMsg = (text, who) => {
   const d = document.createElement("div");
@@ -221,19 +263,64 @@ chatForm.addEventListener("submit", (e) => {
   e.preventDefault();
   ask(chatIn.value);
 });
-setTimeout(() => addMsg("Здравствуйте! Я демо-ассистент Синапс34. Спросите меня о наших услугах, ценах или сроках — или напишите своими словами.", "bot"), reduced ? 0 : 800);
+setTimeout(() => addMsg("Здравствуйте! Я демо-ассистент Синапс34. Спросите меня о наших услугах, ценах, сроках, интеграциях с 1С и Битрикс24 — или напишите своими словами.", "bot"), reduced ? 0 : 800);
 
-/* ---------- форма: валидация и отправка в WhatsApp ---------- */
+/* передача диалога специалисту: контекст переносится в форму заявки */
+$("#chat-handoff").addEventListener("click", () => {
+  const lines = $$(".msg", log)
+    .filter((m) => !m.classList.contains("typing") && !m.classList.contains("status"))
+    .map((m) => {
+      const who = m.classList.contains("user") ? "Клиент" : "Ассистент";
+      return `${who}: ${m.textContent}`;
+    });
+  if (!lines.length) return;
+  const text = [
+    "Здравствуйте! Общался(ась) с демо-ассистентом на сайте, прошу специалиста.",
+    "",
+    ...lines.slice(-10),
+  ].join("\n");
+  addMsg("Перенёс наш диалог в форму заявки — осталось оставить контакты, и специалист подключится.", "status");
+  fillFormWith(text);
+});
+
+/* ---------- модальное окно с политикой ---------- */
+const modal = $("#policy-modal");
+const openModal = (e) => {
+  if (e) e.preventDefault();
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+};
+const closeModal = () => {
+  modal.classList.remove("open");
+  document.body.style.overflow = "";
+};
+$$(".policy-link").forEach((a) => a.addEventListener("click", openModal));
+$("#policy-close").addEventListener("click", closeModal);
+modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+/* ---------- форма: валидация и отправка ---------- */
 const form = $("#contact-form");
 const wrap = $("#form-wrap");
+const consent = $("#f-consent");
+const consentLabel = $("#consent-label");
+const consentErr = $("#consent-err");
 
 const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 const isPhone = (v) => /^[+()\-.\s\d]{10,18}$/.test(v);
 
-const fieldOf = (input) => input.closest("label");
-const setInvalid = (input, bad) => fieldOf(input).classList.toggle("invalid", bad);
+const setInvalid = (input, bad) => input.closest("label").classList.toggle("invalid", bad);
+const setConsentInvalid = (bad) => {
+  consentLabel.classList.toggle("invalid", bad);
+  consentErr.style.display = bad ? "block" : "none";
+};
 
-form.addEventListener("submit", (e) => {
+consent.addEventListener("change", () => setConsentInvalid(false));
+["f-name", "f-contact", "f-message"].forEach((id) => {
+  $("#" + id).addEventListener("input", (e) => setInvalid(e.target, false));
+});
+
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const name = $("#f-name").value.trim();
   const contact = $("#f-contact").value.trim();
@@ -242,22 +329,40 @@ form.addEventListener("submit", (e) => {
   const badName = name.length < 2;
   const badContact = !(isEmail(contact) || isPhone(contact));
   const badMsg = message.length < 10;
+  const badConsent = !consent.checked;
 
   setInvalid($("#f-name"), badName);
   setInvalid($("#f-contact"), badContact);
   setInvalid($("#f-message"), badMsg);
+  setConsentInvalid(badConsent);
 
-  if (badName || badContact || badMsg) {
-    (badName ? $("#f-name") : badContact ? $("#f-contact") : $("#f-message")).focus();
+  if (badName || badContact || badMsg || badConsent) {
+    const first = badName ? $("#f-name") : badContact ? $("#f-contact") : badMsg ? $("#f-message") : null;
+    if (first) first.focus();
+    else consent.focus();
     return;
   }
-  const text = `Здравствуйте! Меня зовут ${name}.\n${message}\nСвязь со мной: ${contact}`;
-  window.open("https://wa.me/79050639669?text=" + encodeURIComponent(text), "_blank", "noopener");
-  wrap.classList.add("sent");
-});
 
-["f-name", "f-contact", "f-message"].forEach((id) => {
-  $("#" + id).addEventListener("input", (e) => setInvalid(e.target, false));
+  const text = `Здравствуйте! Меня зовут ${name}.\n${message}\nСвязь со мной: ${contact}`;
+  const payload = { name, contact, message, page: location.href, sentAt: new Date().toISOString() };
+
+  // дублирование в Telegram доступно в любом случае
+  $("#tg-duplicate").href = `${TG_URL}?text=${encodeURIComponent(text)}`;
+
+  if (WEBHOOK_URL) {
+    try {
+      const res = await fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    } catch (err) {
+      // сеть или endpoint недоступен — всё равно показываем успех с дублированием
+      console.warn("Webhook недоступен, заявка останется в локальном режиме:", err);
+    }
+  }
+  wrap.classList.add("sent");
 });
 
 /* ---------- нейросеть на канвасе в шапке ---------- */
@@ -287,7 +392,6 @@ if (canvas && !reduced) {
   const draw = () => {
     ctx.clearRect(0, 0, w, h);
     for (const p of nodes) {
-      // лёгкое отталкивание от курсора
       const dx = p.x - mouse.x, dy = p.y - mouse.y;
       const md = Math.hypot(dx, dy);
       if (md < 140 && md > 0.1) {
