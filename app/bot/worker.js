@@ -45,6 +45,7 @@ const mainMenu = ik([
     { text: "❓ FAQ", callback_data: "faq" },
     { text: "📋 Мои заявки", callback_data: "myleads" },
   ],
+  [{ text: "💡 Подбор решения", callback_data: "quiz" }],
   [{ text: "📝 Оставить заявку", callback_data: "lead" }],
   [
     { text: "🌐 Сайт", url: SITE_URL },
@@ -101,6 +102,23 @@ const WELCOME_ADMIN =
   `• /users — список клиентов бота\n` +
   `• /broadcast текст — рассылка всем клиентам\n` +
   `• /menu — клиентское меню`;
+
+const WELCOME_BACK = (name) =>
+  `👋 <b>С возвращением${name ? ", " + esc(name) : ""}!</b>\n\n` +
+  `Что интересно сегодня: подбор решения, калькулятор бюджета, ` +
+  `статус заявки — или задать вопрос? Меню ниже 👇`;
+
+const HELP_TEXT =
+  `🧭 <b>Что умеет этот бот</b>\n\n` +
+  `• 🧩 Услуги — направления, состав работ, цены\n` +
+  `• 🧮 Калькулятор — ориентировочная смета за 2 вопроса\n` +
+  `• 💡 Подбор решения — расскажите, что отнимает время, предложим, что автоматизировать\n` +
+  `• 🏆 Кейсы — как это работает на практике\n` +
+  `• 🎮 Демо ИИ — потестируйте ассистента на вопросах про сроки и цены\n` +
+  `• 📝 Заявка — имя, контакт, задача; ответ в течение рабочего дня\n` +
+  `• 📋 Мои заявки — статусы в реальном времени\n\n` +
+  `Можно просто написать вопрос — например «сколько стоит бот» или «какие сроки», ` +
+  `я отвечу сразу. 📞 ${PHONE} · 📧 ${EMAIL}`;
 
 const ANSWERS = {
   svc:
@@ -335,6 +353,150 @@ async function answer(env, cq, text, extra = {}) {
   return null;
 }
 
+/* ================= подбор решения (квиз) ================= */
+
+const QUIZ = {
+  text:
+    `💡 <b>Подбор решения</b>\n\n` +
+    `Ответьте на один вопрос — подскажем, что принесёт больше пользы быстрее всего.\n\n` +
+    `<b>Что сейчас больше всего отнимает время?</b>`,
+  options: [
+    [{ text: "📞 Заявки, звонки, переписка с клиентами", cb: "quiz:leads" }],
+    [{ text: "📄 Документы, счета, отчёты", cb: "quiz:docs" }],
+    [{ text: "🔁 Перенос данных между программами", cb: "quiz:sync" }],
+    [{ text: "📊 Не вижу цифр по бизнесу", cb: "quiz:an" }],
+  ],
+};
+
+const QUIZ_RESULT = {
+  leads: {
+    title: "🤖 Вам подойдёт ИИ-бот / ассистент",
+    body:
+      `Он примет на себя первичные обращения: ответит на типовые вопросы, ` +
+      `квалифицирует заявку и запишет клиента на консультацию — 24/7, без выходных.\n\n` +
+      `💰 Ориентир: <b>от 60 000 ₽</b>, запуск от 2 неделей.`,
+    calc: "calc:q2:bots",
+  },
+  docs: {
+    title: "📄 Вам подойдёт автоматизация документов",
+    body:
+      `Договоры, акты, счета и отчёты будут формироваться сами из шаблонов, ` +
+      `а входящие документы распознает ИИ — без ручной работы в Word и Excel.\n\n` +
+      `💰 Ориентир: <b>от 50 000 ₽</b>, запуск от 2 недель.`,
+    calc: "calc:q2:docs",
+  },
+  sync: {
+    title: "🔌 Вам подойдёт интеграция систем",
+    body:
+      `Свяжем CRM (Битрикс24, amoCRM), 1С, телефонию и почту: данные будут ` +
+      `переходить между системами автоматически, без двойного ввода.\n\n` +
+      `💰 Ориентир: <b>от 80 000 ₽</b>, запуск от 3 недель.`,
+    calc: "calc:q2:int",
+  },
+  an: {
+    title: "📊 Вам подойдёт аналитика и дашборд",
+    body:
+      `Соберём ключевые цифры бизнеса в один экран в реальном времени ` +
+      `и настроим автоотчёты каждое утро. Прогнозы продаж — по желанию.\n\n` +
+      `💰 Ориентир: <b>от 70 000 ₽</b>, запуск от 3 недель.`,
+    calc: "calc:q2:an",
+  },
+};
+
+function quizMenuFor(key) {
+  const r = QUIZ_RESULT[key];
+  return ik([
+    [{ text: "📝 Оставить заявку", callback_data: "lead" }],
+    [{ text: "🧮 Посчитать на калькуляторе", callback_data: r.calc }],
+    [{ text: "⬅️ Главное меню", callback_data: "home" }],
+  ]);
+}
+
+/* ================= быстрые ответы на вопросы ================= */
+
+function quickReply(text) {
+  const t = text.toLowerCase();
+  if (/(цен|стоим|сколько|бюджет|дорого|прайс|тариф)/.test(t))
+    return {
+      text:
+        `💰 <b>По ценам коротко:</b>\n\n` +
+        `• Аудит процессов — от 30 000 ₽\n` +
+        `• Чат-бот / ИИ-ассистент — от 60 000 ₽\n` +
+        `• Интеграция CRM / 1С — от 80 000 ₽\n` +
+        `• Под ключ — 80–180 тыс. ₽\n\n` +
+        `Точную смету посчитает калькулятор или короткая консультация 👇`,
+      menu: ik([
+        [{ text: "🧮 Калькулятор", callback_data: "calc" }],
+        [{ text: "📝 Оставить заявку", callback_data: "lead" }],
+        [{ text: "⬅️ Меню", callback_data: "home" }],
+      ]),
+    };
+  if (/(срок|быстр|когда|долго|время)/.test(t))
+    return {
+      text:
+        `⏱ <b>По срокам:</b>\n\n` +
+        `• Прототип — 14 дней\n` +
+        `• Чат-бот / ассистент — 2–3 недели\n` +
+        `• Интеграция CRM / 1С — 3–5 недель\n` +
+        `• Полное внедрение — от 6 недель\n\n` +
+        `Срочные задачи берём вне очереди ⚡`,
+      menu: ik([
+        [{ text: "📝 Оставить заявку", callback_data: "lead" }],
+        [{ text: "⬅️ Меню", callback_data: "home" }],
+      ]),
+    };
+  if (/(договор|юрлиц|ип|оферт|nds|ндс|оплат)/.test(t))
+    return {
+      text:
+        `📋 <b>Формальности — без сюрпризов:</b>\n\n` +
+        `• Работаем по договору с юрлицами и ИП\n` +
+        `• Подписываем NDA до старта работ\n` +
+        `• Оплата поэтапная: 50% / 50% или по вехам\n` +
+        `• Данные — по 152-ФЗ, серверы в РФ`,
+      menu: ik([
+        [{ text: "📝 Оставить заявку", callback_data: "lead" }],
+        [{ text: "⬅️ Меню", callback_data: "home" }],
+      ]),
+    };
+  if (/(гаранти|поддерж|обслуж|слом|не работает)/.test(t))
+    return {
+      text:
+        `🛠 <b>Гарантии и поддержка:</b>\n\n` +
+        `• Гарантия на работу бота — 3 месяца\n` +
+        `• Первый месяц поддержки — бесплатно\n` +
+        `• Дальше — пакет поддержки от 10 000 ₽/мес или по факту\n` +
+        `• Реакция на сбои — в течение рабочего дня`,
+      menu: ik([
+        [{ text: "📝 Оставить заявку", callback_data: "lead" }],
+        [{ text: "⬅️ Меню", callback_data: "home" }],
+      ]),
+    };
+  if (/(город|адрес|волгоград|офис|встрет|находит|где вы)/.test(t))
+    return {
+      text:
+        `📍 <b>Где мы:</b>\n\n` +
+        `Студия в Волгограде, работаем по всей России — онлайн.\n` +
+        `Личная встреча возможна в Волгограде, в остальных случаях — созвон в удобное время.\n\n` +
+        `📞 ${PHONE} · 📧 ${EMAIL}`,
+      menu: ik([
+        [{ text: "📝 Оставить заявку", callback_data: "lead" }],
+        [{ text: "⬅️ Меню", callback_data: "home" }],
+      ]),
+    };
+  if (/(телефон|позвон|связь|контакт|почт|email)/.test(t))
+    return {
+      text:
+        `📞 <b>Контакты студии ${BRAND}</b>\n\n` +
+        `Телефон: <b>${PHONE}</b>\nПочта: ${EMAIL}\nСайт: ${SITE_URL}\n\n` +
+        `Быстрее всего — заявка прямо здесь: Тимур ответит в течение рабочего дня.`,
+      menu: ik([
+        [{ text: "📝 Оставить заявку", callback_data: "lead" }],
+        [{ text: "⬅️ Меню", callback_data: "home" }],
+      ]),
+    };
+  return null;
+}
+
 /* ================= заявки ================= */
 
 function fmtLeadShort(l) {
@@ -528,7 +690,12 @@ async function handleStart(env, msg, payload) {
   }
 
   const isNew = await registerUser(env, msg.from, payload);
-  await sendMessage(env, chatId, WELCOME_CLIENT(name), mainMenu);
+  await sendMessage(
+    env,
+    chatId,
+    isNew ? WELCOME_CLIENT(name) : WELCOME_BACK(name),
+    mainMenu
+  );
 
   if (isNew) {
     const uname = msg.from.username ? "@" + msg.from.username : "без username";
@@ -708,12 +875,29 @@ async function handleCallback(env, cq) {
     return null;
   }
 
+  // подбор решения
+  if (data.startsWith("quiz:")) {
+    await answer(env, cq);
+    const key = data.split(":")[1];
+    const r = QUIZ_RESULT[key];
+    if (!r) return null;
+    await setState(env, chatId, {});
+    return sendMessage(
+      env,
+      chatId,
+      `${r.title}\n\n${r.body}`,
+      quizMenuFor(key)
+    );
+  }
+
   await answer(env, cq);
 
   switch (data) {
     case "home":
       await setState(env, chatId, {});
       return sendMessage(env, chatId, WELCOME_CLIENT(cq.from.first_name || ""), mainMenu);
+    case "quiz":
+      return sendMessage(env, chatId, QUIZ.text, ik(QUIZ.options));
     case "svc":
       return sendMessage(env, chatId, ANSWERS.svc, servicesMenu);
     case "svc_bots":
@@ -796,6 +980,9 @@ async function handleText(env, msg) {
   if (text.startsWith("/menu") || text.startsWith("/start")) {
     return sendMessage(env, chatId, WELCOME_CLIENT(msg.from.first_name || ""), mainMenu);
   }
+  if (text.startsWith("/help")) {
+    return sendMessage(env, chatId, HELP_TEXT, ik([[{ text: "⬅️ Меню", callback_data: "home" }]]));
+  }
 
   const state = await getState(env, chatId);
 
@@ -813,6 +1000,10 @@ async function handleText(env, msg) {
       ik([[{ text: "⏹ Выйти из демо", callback_data: "demo_off" }]])
     );
   }
+
+  // быстрые ответы на частые вопросы
+  const qr = quickReply(text);
+  if (qr) return sendMessage(env, chatId, qr.text, qr.menu);
 
   return sendMessage(env, chatId, ANSWERS.free_text, mainMenu);
 }
