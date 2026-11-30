@@ -309,7 +309,7 @@ async function tg(env, method, payload) {
  * API: https://platform-api2.max.ru, токен — в MAX_BOT_TOKEN.
  */
 
-const MAX_BASE = (env) => env.MAX_API_BASE ||"https://platform-api2.max.ru";
+const MAX_BASE = (env) => env.MAX_API_BASE ||"https://platform-api.max.ru";
 const MAX_BOT_USERNAME ="se15223537_bot";
 
 function isMaxId(chatId) {
@@ -382,6 +382,7 @@ async function maxSend(env, chatId, text, extra = {}) {
     delete body.format;
     res = await maxApi(env,"POST",`/messages?user_id=${encodeURIComponent(userId)}`, body);
   }
+  try { await kvPut(env,"debug:max:send:" + Date.now(), JSON.stringify({ userId, res }).slice(0, 1500)); } catch (e) {}
   return res;
 }
 
@@ -1132,6 +1133,13 @@ async function handleTelegramUpdate(env, update) {
 /* ================= входящие события MAX ================= */
 
 async function handleMaxUpdate(env, update) {
+  // диагностика: последние события и результаты отправок (читаются через /debug)
+  try {
+    await kvPut(env,"debug:max:" + Date.now(), JSON.stringify(update).slice(0, 2000));
+    const keys = await kvGet(env,"debug:max:index", []);
+    keys.push(Date.now());
+    await kvPut(env,"debug:max:index", keys.slice(-20));
+  } catch (e) { console.error("debug log:", e && e.message); }
   if (!env.MAX_BOT_TOKEN) {
     console.error("MAX update без MAX_BOT_TOKEN — игнор");
     return;
@@ -2082,6 +2090,27 @@ export default {
         console.error("go/max counter:", err && err.message);
       }
       return Response.redirect("https://max.ru/se15223537_bot", 302);
+    }
+
+    // защищённая диагностика MAX: последние события и ответы API
+    if (url.pathname ==="/debug") {
+      const key = url.searchParams.get("key") ||"";
+      if (!env.SETUP_KEY || key !== env.SETUP_KEY) return Response.json({ ok: false }, { status: 403 });
+      const idx = (await kvGet(env,"debug:max:index", [])) || [];
+      const events = [];
+      for (const ts of idx.slice(-10)) {
+        events.push(await kvGet(env,"debug:max:" + ts, null));
+      }
+      const sendKeys = (await env.SYNAPSE_KV.list({ prefix:"debug:max:send:", limit: 10 })).keys.map((k) => k.name);
+      const sends = [];
+      for (const k of sendKeys.slice(-10)) sends.push(await env.SYNAPSE_KV.get(k));
+      // живой прогон сети из воркера до обоих хостов MAX
+      const probes = {};
+      for (const h of ["https://platform-api.max.ru", "https://platform-api2.max.ru"]) {
+        const r = await safeFetch(h + "/me", { headers: { Authorization: env.MAX_BOT_TOKEN || "" } }, 6000);
+        probes[h] = r ? { status: r.status, body: (await r.text()).slice(0, 200) } : "network-error";
+      }
+      return Response.json({ ok: true, events, sends, probes });
     }
 
     if (url.pathname ==="/app") {
