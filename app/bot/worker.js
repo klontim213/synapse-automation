@@ -90,7 +90,8 @@ const WELCOME_CLIENT = (name) =>
 `и внедряем искусственный интеллект.\n\n ` +
 `<blockquote>Рабочий прототип — за 14 дней. Данные — на серверах в РФ, по 152-ФЗ.</blockquote>\n\n ` +
 `Здесь можно посмотреть услуги, прикинуть бюджет на калькуляторе, ` +
-`поиграть с демо ИИ-ассистентом и оставить заявку.`;
+`поиграть с демо ИИ-ассистентом и оставить заявку.\n\n ` +
+`<i>Мы на связи в MAX и Telegram — выбирайте удобный мессенджер.</i>`;
 
 const WELCOME_ADMIN =
 `<b>Административный режим</b>\n\n ` +
@@ -324,7 +325,11 @@ function tgKeyboardToMax(extra) {
       row
         .map((b) => {
           if (b.callback_data) return { type:"callback", text: b.text, payload: String(b.callback_data) };
-          if (b.url) return { type:"link", text: b.text, url: b.url };
+          if (b.url) {
+            // MAX принимает только http(s)-ссылки; tg://user заменяем на экран контактов
+            if (!/^https?:\/\//.test(b.url)) return { type:"callback", text: b.text, payload:"contacts" };
+            return { type:"link", text: b.text, url: b.url };
+          }
           // в MAX open_app указывает на мини-приложение бота по его публичному имени
           if (b.web_app && b.web_app.url) return { type:"open_app", text: b.text, web_app: MAX_BOT_USERNAME };
           return null;
@@ -368,7 +373,16 @@ async function maxSend(env, chatId, text, extra = {}) {
   };
   const kb = tgKeyboardToMax(extra);
   if (kb) body.attachments = kb;
-  return maxApi(env,"POST",`/messages?user_id=${encodeURIComponent(userId)}`, body);
+  let res = await maxApi(env,"POST",`/messages?user_id=${encodeURIComponent(userId)}`, body);
+  // если MAX отклонил сообщение из-за кнопок/разметки — всегда доставляем текст без клавиатуры
+  if (!res || res.success === false) {
+    console.error("maxSend: повтор без attachments");
+    delete body.attachments;
+    body.text = body.text.replace(/<[^>]+>/g,"").slice(0, 3900);
+    delete body.format;
+    res = await maxApi(env,"POST",`/messages?user_id=${encodeURIComponent(userId)}`, body);
+  }
+  return res;
 }
 
 async function sendMessage(env, chatId, text, extra = {}) {
