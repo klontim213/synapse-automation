@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Синапс — аудит, автоматизация бизнес-процессов и внедрение искусственного интеллекта: ИИ-ассистенты, чат-боты, интеграции CRM/ERP, аналитика.">
-<title>Синапс — автоматизация бизнес-процессов и внедрение ИИ</title>
+<meta name="description" content="Синапс34 — ИТ-автоматизация бизнес-процессов и внедрение искусственного интеллекта в Волгограде и онлайн по всей России: ИИ-ассистенты, чат-боты, интеграции CRM/ERP, аналитика.">
+<title>Синапс34 — автоматизация бизнеса и внедрение ИИ | Волгоград</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* ---------- tokens ---------- */
+/* ============ токены ============ */
 :root{
   --bg:            oklch(0.165 0.02 260);
   --bg-2:          oklch(0.195 0.022 260);
@@ -40,17 +40,26 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 ::selection{background:var(--accent);color:var(--accent-ink)}
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:var(--bg-2)}
+::-webkit-scrollbar-thumb{background:oklch(0.35 0.03 260);border-radius:8px;border:2px solid var(--bg-2)}
+::-webkit-scrollbar-thumb:hover{background:oklch(0.45 0.05 130)}
 
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 section{padding:104px 0;scroll-margin-top:84px}
 
 h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.15;text-wrap:balance}
 h2{font-size:clamp(26px,3.4vw,40px);letter-spacing:-0.01em}
-.lead{color:var(--text-2);font-size:18px;max-width:62ch}
-.sec-head{margin-bottom:56px;display:flex;flex-direction:column;gap:16px}
-.sec-head h2 em{font-style:normal;color:var(--accent)}
+.lead{color:var(--text-2);font-size:18px;max-width:60ch}
+.sec-head{margin-bottom:56px;display:flex;flex-direction:column;gap:14px}
+.sec-tag{
+  font-size:12.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent);display:flex;align-items:center;gap:12px;
+}
+.sec-tag::before{content:"";width:26px;height:2px;background:var(--accent)}
 
-/* ---------- header ---------- */
+/* ============ шапка ============ */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:60;transition:width .1s linear}
 .site-header{
   position:fixed;inset:0 0 auto 0;z-index:50;
   transition:background .25s ease, border-color .25s ease;
@@ -59,11 +68,19 @@ h2{font-size:clamp(26px,3.4vw,40px);letter-spacing:-0.01em}
 .site-header.scrolled{background:oklch(0.165 0.02 260 / 0.88);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
 .header-in{display:flex;align-items:center;gap:32px;height:72px}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:17px;letter-spacing:.02em}
+.logo b{color:var(--accent);font-weight:700}
 .logo-mark{width:30px;height:30px;flex:none}
-.nav{display:flex;gap:28px;margin-left:auto}
-.nav a{color:var(--text-2);font-size:14.5px;font-weight:600;transition:color .2s ease}
+.geo-tag{
+  font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--text-3);border:1px solid var(--line);border-radius:999px;padding:5px 12px;
+}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav a{color:var(--text-2);font-size:14.5px;font-weight:600;transition:color .2s ease;position:relative}
+.nav a::after{content:"";position:absolute;left:0;bottom:-5px;height:2px;width:0;background:var(--accent);transition:width .22s ease}
 .nav a:hover{color:var(--text)}
+.nav a:hover::after{width:100%}
 .btn{
+  position:relative;overflow:hidden;
   display:inline-flex;align-items:center;gap:10px;
   padding:13px 24px;border-radius:999px;border:1px solid transparent;
   font-weight:700;font-size:15px;line-height:1;
@@ -71,7 +88,13 @@ h2{font-size:clamp(26px,3.4vw,40px);letter-spacing:-0.01em}
 }
 .btn:active{transform:scale(.97)}
 .btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary::after{
+  content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;
+  background:linear-gradient(100deg,transparent,oklch(1 0 0 / .45),transparent);
+  transform:skewX(-20deg);transition:left .5s ease;
+}
 .btn-primary:hover{transform:translateY(-2px)}
+.btn-primary:hover::after{left:130%}
 .btn-ghost{border-color:var(--line);color:var(--text)}
 .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
 .header-cta{padding:11px 20px;font-size:14px}
@@ -86,7 +109,7 @@ h2{font-size:clamp(26px,3.4vw,40px);letter-spacing:-0.01em}
 .mobile-menu a{padding:14px 4px;font-weight:700;border-bottom:1px solid var(--line);color:var(--text)}
 .mobile-menu a:last-child{border-bottom:0}
 
-/* ---------- hero ---------- */
+/* ============ hero ============ */
 .hero{position:relative;padding:190px 0 120px;overflow:hidden}
 #net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.85}
 .hero .wrap{position:relative;z-index:1}
@@ -98,15 +121,16 @@ h2{font-size:clamp(26px,3.4vw,40px);letter-spacing:-0.01em}
 }
 .tag .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2.2s ease infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-.hero h1{font-size:clamp(34px,5vw,60px);font-weight:700;margin:26px 0 22px;letter-spacing:-0.015em}
+.hero h1{font-size:clamp(34px,5vw,60px);font-weight:700;margin:26px 0 22px;letter-spacing:-0.015em;min-height:2.3em}
 .hero h1 .hl{color:var(--accent)}
+.hero h1 .caret{display:inline-block;width:3px;height:.95em;background:var(--accent);vertical-align:-0.12em;margin-left:4px;animation:caret 1s steps(2) infinite}
+@keyframes caret{50%{opacity:0}}
 .hero .lead{margin-bottom:36px}
 .hero-actions{display:flex;gap:16px;flex-wrap:wrap}
 .hero-stats{display:flex;gap:44px;margin-top:56px;flex-wrap:wrap}
 .hero-stats .num{font-family:var(--font-display);font-size:30px;font-weight:700;color:var(--accent)}
 .hero-stats .lbl{font-size:14px;color:var(--text-3);max-width:16ch;margin-top:4px}
 
-/* hero flow card */
 .flow-card{
   background:var(--panel);border:1px solid var(--line);border-radius:20px;
   padding:28px;display:flex;flex-direction:column;gap:14px;
@@ -129,16 +153,16 @@ h2{font-size:clamp(26px,3.4vw,40px);letter-spacing:-0.01em}
 .flow-row b{font-size:14.5px;display:block}
 .flow-row span{font-size:12.5px;color:var(--text-3)}
 .flow-row .ok{margin-left:auto;font-size:12px;font-weight:800;color:var(--accent);white-space:nowrap}
-.flow-arrow{align-self:center;color:var(--text-3)}
+.flow-arrow{align-self:center;color:var(--text-3);line-height:1}
 
-/* ---------- marquee ---------- */
+/* ============ бегущая строка ============ */
 .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;overflow:hidden;background:var(--bg-2)}
 .marquee-track{display:flex;gap:56px;width:max-content;animation:scroll 30s linear infinite}
 .marquee span{font-family:var(--font-display);font-size:15px;font-weight:500;color:var(--text-3);white-space:nowrap;display:flex;align-items:center;gap:56px}
 .marquee span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--line)}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
-/* ---------- services ---------- */
+/* ============ услуги ============ */
 .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .svc{
   background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
@@ -154,7 +178,7 @@ h2{font-size:clamp(26px,3.4vw,40px);letter-spacing:-0.01em}
 .svc li{font-size:13.5px;color:var(--text-3);display:flex;gap:10px;align-items:baseline}
 .svc li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none;transform:translateY(-1px)}
 
-/* ---------- process ---------- */
+/* ============ процесс ============ */
 .process{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:step}
 .step{border-top:2px solid var(--line);padding-top:22px;position:relative;transition:border-color .25s ease}
@@ -166,13 +190,80 @@ h2{font-size:clamp(26px,3.4vw,40px);letter-spacing:-0.01em}
 .step h3{font-size:18px;margin:14px 0 10px;font-family:var(--font-body);font-weight:800}
 .step p{color:var(--text-2);font-size:14.5px}
 
-/* ---------- numbers ---------- */
+/* ============ цифры ============ */
 .numbers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .number-card{border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;background:var(--panel)}
 .number-card .v{font-family:var(--font-display);font-size:clamp(30px,3vw,42px);font-weight:700;color:var(--accent);letter-spacing:-0.02em}
 .number-card .t{color:var(--text-2);font-size:15px;margin-top:10px}
 
-/* ---------- cases ---------- */
+/* ============ калькулятор ============ */
+.calc-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+.calc-box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:34px 32px;display:flex;flex-direction:column;gap:26px}
+.calc-box h3{font-size:16px;font-family:var(--font-body);font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{
+  border:1px solid var(--line);border-radius:999px;background:var(--bg);
+  color:var(--text-2);font-size:14px;font-weight:600;padding:10px 18px;
+  transition:all .18s ease;
+}
+.chip:hover{border-color:var(--accent);color:var(--text)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:800}
+.calc-result{
+  background:var(--bg-2);border:1px solid var(--line);border-radius:20px;padding:34px 32px;
+  position:sticky;top:96px;display:flex;flex-direction:column;gap:14px;
+}
+.calc-result .lbl{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
+.calc-result .sum{font-family:var(--font-display);font-size:clamp(24px,2.6vw,34px);font-weight:700;color:var(--accent);letter-spacing:-0.02em;min-height:1.3em}
+.calc-result .term{font-size:14.5px;color:var(--text-2)}
+.calc-result .note{font-size:12.5px;color:var(--text-3);border-top:1px dashed var(--line);padding-top:14px}
+
+/* ============ демо-чат ============ */
+.chat-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.chat-copy h2{margin-bottom:16px}
+.chat-copy .lead{margin-bottom:26px}
+.chat-points{display:flex;flex-direction:column;gap:12px}
+.chat-points div{display:flex;gap:12px;align-items:baseline;font-size:15px;color:var(--text-2)}
+.chat-points div::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none;transform:translateY(-1px)}
+.chat{
+  background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:0 30px 80px oklch(0.1 0.02 260 / 0.5);
+}
+.chat-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);background:var(--bg-2)}
+.chat-head .av{width:36px;height:36px;border-radius:50%;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;flex:none}
+.chat-head .av svg{width:18px;height:18px;stroke:var(--accent)}
+.chat-head b{font-size:14.5px;display:block}
+.chat-head span{font-size:12px;color:var(--accent);display:flex;align-items:center;gap:6px}
+.chat-head span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s ease infinite}
+.chat-log{padding:20px;display:flex;flex-direction:column;gap:12px;min-height:300px;max-height:380px;overflow-y:auto}
+.msg{max-width:82%;padding:12px 16px;border-radius:16px;font-size:14.5px;line-height:1.5;animation:flowin .35s ease both}
+.msg.bot{background:var(--bg-2);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.user{background:var(--accent);color:var(--accent-ink);font-weight:600;border-bottom-right-radius:4px;align-self:flex-end}
+.msg.typing{display:flex;gap:5px;padding:16px}
+.msg.typing i{width:7px;height:7px;border-radius:50%;background:var(--text-3);animation:tp 1s ease infinite}
+.msg.typing i:nth-child(2){animation-delay:.15s}
+.msg.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.chat-quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 14px}
+.chat-quick button{
+  border:1px solid var(--line);background:var(--bg);color:var(--text-2);
+  font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;transition:all .18s ease;
+}
+.chat-quick button:hover{border-color:var(--accent);color:var(--accent)}
+.chat-input{display:flex;gap:10px;padding:14px 20px;border-top:1px solid var(--line)}
+.chat-input input{
+  flex:1;font:inherit;font-size:14px;color:var(--text);
+  background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:11px 18px;
+}
+.chat-input input:focus{outline:none;border-color:var(--accent)}
+.chat-input button{
+  width:44px;height:44px;flex:none;border:0;border-radius:50%;
+  background:var(--accent);display:flex;align-items:center;justify-content:center;
+  transition:transform .15s ease;
+}
+.chat-input button:hover{transform:scale(1.06)}
+.chat-input button svg{width:18px;height:18px;stroke:var(--accent-ink)}
+
+/* ============ кейсы ============ */
 .cases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .case{
   border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px;
@@ -185,7 +276,20 @@ h2{font-size:clamp(26px,3.4vw,40px);letter-spacing:-0.01em}
 .case .res b{font-family:var(--font-display);font-size:24px;color:var(--accent);font-weight:700;white-space:nowrap}
 .case .res span{font-size:13.5px;color:var(--text-3)}
 
-/* ---------- faq ---------- */
+/* ============ отзывы ============ */
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev{
+  border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px;background:var(--panel);
+  display:flex;flex-direction:column;gap:18px;
+}
+.rev .q{font-size:15.5px;color:var(--text-2);line-height:1.6}
+.rev .q::before{content:"«";color:var(--accent);font-family:var(--font-display);margin-right:2px}
+.rev .who{display:flex;align-items:center;gap:14px;margin-top:auto}
+.rev .who i{width:38px;height:38px;border-radius:50%;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:14px;color:var(--accent);flex:none}
+.rev .who b{font-size:14px;display:block}
+.rev .who span{font-size:12.5px;color:var(--text-3)}
+
+/* ============ faq ============ */
 .faq-list{max-width:820px;display:flex;flex-direction:column;gap:12px}
 details{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);overflow:hidden}
 summary{
@@ -200,7 +304,7 @@ summary .pm svg{width:14px;height:14px;stroke:var(--text-2)}
 details[open] summary .pm{transform:rotate(45deg);border-color:var(--accent)}
 details .ans{padding:0 26px 24px;color:var(--text-2);font-size:15px;max-width:65ch}
 
-/* ---------- cta / contact ---------- */
+/* ============ контакты ============ */
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
 .contact-info h2{margin-bottom:18px}
 .contact-info .lead{margin-bottom:34px}
@@ -230,14 +334,16 @@ details .ans{padding:0 26px 24px;color:var(--text-2);font-size:15px;max-width:65
 .form.sent form{display:none}
 .form.sent .form-success{display:flex}
 
-/* ---------- footer ---------- */
+/* ============ подвал ============ */
 footer{border-top:1px solid var(--line);padding:40px 0;background:var(--bg-2)}
 .footer-in{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .footer-in .nav{margin-left:auto}
 .footer-in .nav a{font-size:13.5px}
 .copy{color:var(--text-3);font-size:13.5px}
+
+/* ============ плавающие кнопки ============ */
 .to-top{
-  position:fixed;right:24px;bottom:24px;z-index:40;
+  position:fixed;right:24px;bottom:88px;z-index:40;
   width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
   background:var(--panel);display:flex;align-items:center;justify-content:center;
   opacity:0;pointer-events:none;transition:opacity .25s ease, border-color .2s ease;
@@ -245,25 +351,52 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:var(--bg-2)}
 .to-top.show{opacity:1;pointer-events:auto}
 .to-top:hover{border-color:var(--accent)}
 .to-top svg{width:18px;height:18px;stroke:var(--text)}
+.wa-fab{
+  position:fixed;right:24px;bottom:24px;z-index:40;
+  width:52px;height:52px;border-radius:50%;border:0;
+  background:oklch(0.72 0.22 155);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px oklch(0.1 0.02 260 / 0.5);
+  transition:transform .18s ease;
+}
+.wa-fab:hover{transform:scale(1.08)}
+.wa-fab svg{width:26px;height:26px;fill:oklch(0.2 0.05 160)}
 
-/* ---------- reveal ---------- */
+/* ============ атмосфера ============ */
+.noise{
+  position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+#glow{
+  position:fixed;z-index:1;width:520px;height:520px;border-radius:50%;
+  pointer-events:none;left:0;top:0;transform:translate(-50%,-50%);
+  background:radial-gradient(circle, oklch(0.885 0.21 125 / 0.07), transparent 65%);
+  opacity:0;transition:opacity .4s ease;
+}
+body:hover #glow{opacity:1}
+
+/* ============ появление ============ */
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease, transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 
-/* ---------- responsive ---------- */
+/* ============ адаптив ============ */
 @media (max-width:960px){
-  .hero-grid,.contact-grid{grid-template-columns:1fr;gap:44px}
-  .svc-grid,.cases-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-grid,.contact-grid,.chat-grid,.calc-grid{grid-template-columns:1fr;gap:44px}
+  .svc-grid,.cases-grid,.rev-grid{grid-template-columns:repeat(2,1fr)}
   .steps,.numbers-grid{grid-template-columns:repeat(2,1fr);row-gap:36px}
   .hero{padding:150px 0 90px}
+  .calc-result{position:static}
 }
 @media (max-width:640px){
   section{padding:72px 0}
-  .nav,.header-cta{display:none}
+  .nav,.header-cta,.geo-tag{display:none}
   .burger{display:flex}
-  .svc-grid,.cases-grid,.steps,.numbers-grid{grid-template-columns:1fr}
+  .svc-grid,.cases-grid,.rev-grid,.steps,.numbers-grid{grid-template-columns:1fr}
   .hero-stats{gap:28px}
-  .form{padding:26px 22px}
+  .form,.calc-box,.calc-result{padding:26px 22px}
+  .chat-log{min-height:240px}
+}
+@media (hover:none){
+  #glow{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -274,9 +407,13 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:var(--bg-2)}
 </head>
 <body>
 
+<div id="progress" aria-hidden="true"></div>
+<div class="noise" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+
 <header class="site-header" id="site-header">
   <div class="wrap header-in">
-    <a class="logo" href="#top" aria-label="Синапс — на главную">
+    <a class="logo" href="#top" aria-label="Синапс34 — на главную">
       <svg class="logo-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
         <rect x="2" y="2" width="28" height="28" rx="8" stroke="var(--accent)" stroke-width="2"/>
         <circle cx="11" cy="16" r="3" fill="var(--accent)"/>
@@ -284,11 +421,13 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:var(--bg-2)}
         <circle cx="21" cy="21.5" r="2.4" fill="var(--accent)"/>
         <path d="M13.5 14.5 18.8 11.7M13.5 17.5 18.8 20.3" stroke="var(--accent)" stroke-width="1.6"/>
       </svg>
-      Синапс
+      Синапс<b>34</b>
     </a>
+    <span class="geo-tag">Волгоград</span>
     <nav class="nav" aria-label="Основная навигация">
       <a href="#services">Услуги</a>
-      <a href="#process">Процесс</a>
+      <a href="#calc">Цены</a>
+      <a href="#demo">Демо ИИ</a>
       <a href="#cases">Кейсы</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Контакты</a>
@@ -302,7 +441,8 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:var(--bg-2)}
 
 <nav class="mobile-menu" id="mobile-menu" aria-label="Мобильная навигация">
   <a href="#services">Услуги</a>
-  <a href="#process">Процесс</a>
+  <a href="#calc">Цены</a>
+  <a href="#demo">Демо ИИ</a>
   <a href="#cases">Кейсы</a>
   <a href="#faq">FAQ</a>
   <a href="#contact">Контакты</a>
@@ -315,14 +455,14 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:var(--bg-2)}
     <canvas id="net" aria-hidden="true"></canvas>
     <div class="wrap hero-grid">
       <div>
-        <span class="tag"><span class="dot"></span>ИТ-автоматизация · Внедрение ИИ</span>
-        <h1>Бизнес, который <span class="hl">работает сам</span></h1>
-        <p class="lead">Аудируем процессы, убираем рутину и внедряем искусственный интеллект: ИИ-ассистенты, чат-боты, интеграции и аналитика. Ваша команда занимается делом — операционкой занимаемся мы.</p>
+        <span class="tag"><span class="dot"></span>ИТ-автоматизация и ИИ · Волгоград</span>
+        <h1>Бизнес, который <span class="hl" id="typer"></span><span class="caret" aria-hidden="true"></span></h1>
+        <p class="lead">Аудируем процессы, убираем рутину и внедряем искусственный интеллект: ИИ-ассистенты, чат-боты, интеграции и аналитика. Команда занимается делом — операционкой занимаемся мы.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#contact">Получить консультацию
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-ghost" href="#services">Смотреть услуги</a>
+          <a class="btn btn-ghost" href="#calc">Рассчитать стоимость</a>
         </div>
         <div class="hero-stats">
           <div><div class="num">−70%</div><div class="lbl">рутинных операций у клиентов</div></div>
@@ -334,7 +474,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:var(--bg-2)}
         <header><i></i><i></i><i></i></header>
         <div class="flow-row">
           <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5 8.38 8.38 0 0 1 8.5 8.5z"/></svg></span>
-          <div><b>Заявка из Telegram</b><span>клиент написал в чат компании</span></div>
+          <div><b>Заявка из WhatsApp</b><span>клиент написал в чат компании</span></div>
           <span class="ok">получено</span>
         </div>
         <div class="flow-arrow" aria-hidden="true">↓</div>
@@ -359,18 +499,19 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:var(--bg-2)}
     </div>
   </section>
 
-  <!-- ===================== MARQUEE ===================== -->
+  <!-- ===================== БЕГУЩАЯ СТРОКА ===================== -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track" id="marquee-track">
       <span>Python</span><span>n8n</span><span>LangChain</span><span>OpenAI</span><span>Claude</span><span>1С</span><span>Битрикс24</span><span>Telegram-боты</span><span>Airflow</span><span>Docker</span><span>PostgreSQL</span><span>Power BI</span><span>FastAPI</span><span>AmoCRM</span>
     </div>
   </div>
 
-  <!-- ===================== SERVICES ===================== -->
+  <!-- ===================== УСЛУГИ ===================== -->
   <section id="services">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>Что мы <em>автоматизируем</em></h2>
+        <span class="sec-tag">Услуги</span>
+        <h2>Что мы автоматизируем</h2>
         <p class="lead">От разового скрипта до полноценной ИИ-системы: находим узкие места и закрываем их технологиями.</p>
       </div>
       <div class="svc-grid">
@@ -390,7 +531,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:var(--bg-2)}
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
           <h3>ИИ-ассистенты и чат-боты</h3>
           <p>Обученные на ваших данных ассистенты: отвечают клиентам, консультируют сотрудников, берут на себя первую линию.</p>
-          <ul><li>Боты в Telegram и на сайте</li><li>База знаний компании</li><li>Передача сложных кейсов человеку</li></ul>
+          <ul><li>Боты в Telegram и WhatsApp</li><li>База знаний компании</li><li>Передача сложных кейсов человеку</li></ul>
         </article>
         <article class="svc reveal">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
@@ -414,11 +555,12 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:var(--bg-2)}
     </div>
   </section>
 
-  <!-- ===================== PROCESS ===================== -->
+  <!-- ===================== ПРОЦЕСС ===================== -->
   <section class="process" id="process">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>Как мы <em>работаем</em></h2>
+        <span class="sec-tag">Процесс</span>
+        <h2>Как мы работаем</h2>
         <p class="lead">Прозрачный процесс без «чёрных ящиков»: вы видите результат каждого этапа до старта следующего.</p>
       </div>
       <div class="steps">
@@ -442,7 +584,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:var(--bg-2)}
     </div>
   </section>
 
-  <!-- ===================== NUMBERS ===================== -->
+  <!-- ===================== ЦИФРЫ ===================== -->
   <section id="numbers">
     <div class="wrap">
       <div class="numbers-grid">
@@ -454,12 +596,90 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:var(--bg-2)}
     </div>
   </section>
 
-  <!-- ===================== CASES ===================== -->
+  <!-- ===================== КАЛЬКУЛЯТОР ===================== -->
+  <section id="calc" class="process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Цены</span>
+        <h2>Прикиньте бюджет за минуту</h2>
+        <p class="lead">Отметьте, что нужно автоматизировать, — покажем ориентировочный диапазон стоимости и сроков. Точную смету зафиксируем после короткого аудита.</p>
+      </div>
+      <div class="calc-grid">
+        <div class="calc-box reveal">
+          <div>
+            <h3 style="margin-bottom:14px">Что автоматизируем</h3>
+            <div class="chips" id="calc-services">
+              <button class="chip" data-min="60" data-max="120">Чат-бот / ИИ-ассистент</button>
+              <button class="chip" data-min="80" data-max="180">Интеграция CRM / 1С</button>
+              <button class="chip" data-min="50" data-max="120">Документы и отчёты</button>
+              <button class="chip" data-min="70" data-max="150">Аналитика и дашборды</button>
+              <button class="chip" data-min="60" data-max="140">Обработка заявок и писем ИИ</button>
+              <button class="chip" data-min="30" data-max="60">Аудит процессов</button>
+            </div>
+          </div>
+          <div>
+            <h3 style="margin-bottom:14px">Сколько сотрудников затронет</h3>
+            <div class="chips" id="calc-size">
+              <button class="chip on" data-k="1">1–5</button>
+              <button class="chip" data-k="1.3">6–20</button>
+              <button class="chip" data-k="1.7">21–100</button>
+              <button class="chip" data-k="2.3">100+</button>
+            </div>
+          </div>
+        </div>
+        <div class="calc-result reveal">
+          <span class="lbl">Предварительная оценка</span>
+          <div class="sum" id="calc-sum">от 30 000 ₽</div>
+          <div class="term" id="calc-term">Срок запуска: 1–2 недели</div>
+          <p class="note">Оценка ориентировочная: точную смету составим после бесплатной консультации — часть задач часто закрывается готовыми инструментами и стоит заметно дешевле.</p>
+          <a class="btn btn-primary" href="#contact" id="calc-cta" style="justify-content:center">Обсудить расчёт</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ДЕМО-ЧАТ ===================== -->
+  <section id="demo">
+    <div class="wrap chat-grid">
+      <div class="chat-copy reveal">
+        <span class="sec-tag" style="margin-bottom:14px">Демо</span>
+        <h2>Пообщайтесь с нашим ИИ</h2>
+        <p class="lead">Это упрощённая демонстрация ассистента, которого мы можем обучить на базе знаний вашей компании. Спросите его о ценах, сроках и услугах — или напишите своими словами.</p>
+        <div class="chat-points">
+          <div>Отвечает на основе утверждённой базы знаний</div>
+          <div>Передаёт сложные вопросы живому специалисту</div>
+          <div>Работает 24/7 в WhatsApp, Telegram и на сайте</div>
+        </div>
+      </div>
+      <div class="chat reveal" id="chat">
+        <div class="chat-head">
+          <span class="av"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4c2.5.5 4 2.5 4 5a5 5 0 0 1-2 4 5 5 0 0 1-2 5H8a5 5 0 0 1-2-5 5 5 0 0 1-2-4c0-2.5 1.5-4.5 4-5a4 4 0 0 1 4-4z"/><path d="M9 22h6"/></svg></span>
+          <div><b>Ассистент Синапс34</b><span>онлайн, отвечает мгновенно</span></div>
+        </div>
+        <div class="chat-log" id="chat-log" aria-live="polite"></div>
+        <div class="chat-quick" id="chat-quick">
+          <button data-q="Чем вы занимаетесь?">Чем вы занимаетесь?</button>
+          <button data-q="Сколько стоит автоматизация?">Сколько это стоит?</button>
+          <button data-q="Как быстро вы запускаете проекты?">Как быстро запуститесь?</button>
+          <button data-q="Как с вами связаться?">Как с вами связаться?</button>
+        </div>
+        <form class="chat-input" id="chat-form">
+          <input type="text" id="chat-in" placeholder="Напишите сообщение..." autocomplete="off" aria-label="Сообщение ассистенту">
+          <button type="submit" aria-label="Отправить">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== КЕЙСЫ ===================== -->
   <section id="cases" class="process">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>Результаты <em>в цифрах</em></h2>
-        <p class="lead">Несколько типовых проектов — под NDA мы показываем детали на встрече.</p>
+        <span class="sec-tag">Кейсы</span>
+        <h2>Результаты в цифрах</h2>
+        <p class="lead">Несколько типовых проектов — под NDA показываем детали на встрече.</p>
       </div>
       <div class="cases-grid">
         <article class="case reveal">
@@ -484,20 +704,45 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:var(--bg-2)}
     </div>
   </section>
 
-  <!-- ===================== FAQ ===================== -->
-  <section id="faq">
+  <!-- ===================== ОТЗЫВЫ ===================== -->
+  <section id="reviews">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>Частые <em>вопросы</em></h2>
+        <span class="sec-tag">Отзывы</span>
+        <h2>Что говорят клиенты</h2>
+      </div>
+      <div class="rev-grid">
+        <article class="rev reveal">
+          <p class="q">Внедрили бота на первую линию — операторы перестали тонуть в однотипных вопросах. Контакты клиентов для проверки дали ещё на созвоне.</p>
+          <div class="who"><i>Р</i><div><b>Руководитель отдела продаж</b><span>Волгоград, оптовая торговля</span></div></div>
+        </article>
+        <article class="rev reveal">
+          <p class="q">Сверка остатков 1С с маркетплейсами теперь идёт сама. Бухгалтерия сказала спасибо, я — тем более.</p>
+          <div class="who"><i>Д</i><div><b>Директор по финансам</b><span>интернет-торговля</span></div></div>
+        </article>
+        <article class="rev reveal">
+          <p class="q">Честно посчитали, что автоматизировать пока не выгодно, и не стали продавать лишнего. Приятно удивили.</p>
+          <div class="who"><i>А</i><div><b>Директор по развитию</b><span>логистика, Волгоград</span></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section id="faq" class="process" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">FAQ</span>
+        <h2>Частые вопросы</h2>
       </div>
       <div class="faq-list">
         <details class="reveal">
-          <summary>С чего начать, если мы не знаем, что именно автоматизировать?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="ans">С бесплатной консультации и аудита: за 1–2 недели разбираем ключевые процессы, считаем стоимость ручного труда и предлагаем дорожную карту с приоритетами. Вы платите только за внедрение, а не за «исследования».</div>
+          <summary>С чего начать, если непонятно, что именно автоматизировать?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="ans">С бесплатной консультации и аудита: за 1–2 недели разбираем ключевые процессы, считаем стоимость ручного труда и предлагаем дорожную карту с приоритетами. Платите только за внедрение, а не за «исследования».</div>
         </details>
         <details class="reveal">
-          <summary>Нужно ли нам менять текущие системы — 1С, CRM, телефонию?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="ans">Нет. Мы строим над вашим текущим ландшафтом: связываем системы через API и вебхуки, а где интеграции нет — работаем через RPA. Замена учётных систем — отдельный проект, и мы предлагаем его только когда он реально оправдан.</div>
+          <summary>Нужно ли менять текущие системы — 1С, CRM, телефонию?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="ans">Нет. Мы строим над текущим ландшафтом: связываем системы через API и вебхуки, а где интеграции нет — работаем через RPA. Замену учётных систем предлагаем только тогда, когда она реально оправдана.</div>
         </details>
         <details class="reveal">
           <summary>Насколько безопасны наши данные при внедрении ИИ?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
@@ -505,34 +750,39 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:var(--bg-2)}
         </details>
         <details class="reveal">
           <summary>Сколько стоит автоматизация и когда она окупится?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="ans">Пилотные проекты начинаются от небольших сумм и показывают эффект за 2–4 недели. На этапе аудита мы считаем экономический эффект в рублях: в среднем наши внедрения окупаются за 3–6 месяцев.</div>
+          <div class="ans">Пилотные проекты начинаются от 30 тысяч рублей и показывают эффект за 2–4 недели. На этапе аудита считаем экономический эффект в рублях: в среднем внедрения окупаются за 3–6 месяцев.</div>
         </details>
         <details class="reveal">
           <summary>А если ИИ-ассистент ответит клиенту что-то не то?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="ans">Ассистент работает только на утверждённой базе знаний, а спорные и нестандартные вопросы автоматически передаются сотруднику. Качество ответов мы контролируем регулярными проверками и дорабатываем промпты.</div>
+          <div class="ans">Ассистент работает только на утверждённой базе знаний, а спорные и нестандартные вопросы автоматически передаются сотруднику. Качество ответов контролируем регулярными проверками и доработкой сценариев.</div>
         </details>
       </div>
     </div>
   </section>
 
-  <!-- ===================== CONTACT ===================== -->
-  <section id="contact" class="process">
+  <!-- ===================== КОНТАКТЫ ===================== -->
+  <section id="contact">
     <div class="wrap contact-grid">
       <div class="contact-info reveal">
-        <h2>Обсудим ваш <em>проект?</em></h2>
+        <span class="sec-tag" style="margin-bottom:14px">Контакты</span>
+        <h2 style="margin-bottom:18px">Обсудим ваш проект?</h2>
         <p class="lead">Расскажите о задаче — за 30 минут созвона предложим, как её решить, и назовём сроки и бюджет. Бесплатно и без обязательств.</p>
         <div class="contact-lines">
-          <a href="mailto:hello@synapse.example">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 6 10-6"/></svg>
-            hello@synapse.example
-          </a>
-          <a href="tel:+74950000000">
+          <a href="tel:+79050639669">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
-            +7 (495) 000-00-00
+            +7 (905) 063-96-69 · Тимур
           </a>
-          <a href="https://t.me/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
-            Telegram-канал студии
+          <a href="https://wa.me/79050639669" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5 8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+            WhatsApp — отвечаем быстрее всего
+          </a>
+          <a href="mailto:klontim213@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 6 10-6"/></svg>
+            klontim213@gmail.com
+          </a>
+          <a href="#contact" id="addr-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            г. Волгоград · работаем по всей России онлайн
           </a>
         </div>
       </div>
@@ -551,12 +801,12 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:var(--bg-2)}
             <span class="err">Пара предложений о задаче поможет подготовиться к созвону.</span>
           </label>
           <button class="btn btn-primary" type="submit" style="justify-content:center">Отправить заявку</button>
-          <p style="font-size:12.5px;color:var(--text-3);text-align:center">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.</p>
+          <p style="font-size:12.5px;color:var(--text-3);text-align:center">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных. Заявка откроется в WhatsApp — отправьте её нам одним нажатием.</p>
         </form>
         <div class="form-success" id="form-success" role="status">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 2.7 2.7L16 9.5"/></svg>
-          <h3>Заявка отправлена</h3>
-          <p>Спасибо! Вернёмся с ответом в течение рабочего дня. Если срочно — напишите нам в Telegram.</p>
+          <h3>Заявка готова</h3>
+          <p>Мы открыли WhatsApp с вашим текстом — осталось нажать «Отправить». Если WhatsApp не открылся, позвоните нам: +7 (905) 063-96-69.</p>
         </div>
       </div>
     </div>
@@ -565,7 +815,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:var(--bg-2)}
 
 <footer>
   <div class="wrap footer-in">
-    <a class="logo" href="#top" aria-label="Синапс — наверх">
+    <a class="logo" href="#top" aria-label="Синапс34 — наверх">
       <svg class="logo-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
         <rect x="2" y="2" width="28" height="28" rx="8" stroke="var(--accent)" stroke-width="2"/>
         <circle cx="11" cy="16" r="3" fill="var(--accent)"/>
@@ -573,12 +823,12 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:var(--bg-2)}
         <circle cx="21" cy="21.5" r="2.4" fill="var(--accent)"/>
         <path d="M13.5 14.5 18.8 11.7M13.5 17.5 18.8 20.3" stroke="var(--accent)" stroke-width="1.6"/>
       </svg>
-      Синапс
+      Синапс<b>34</b>
     </a>
-    <span class="copy">© <span id="year">2026</span> Студия ИТ-автоматизации и ИИ. Все права защищены.</span>
+    <span class="copy">© <span id="year">2026</span> Синапс34 · г. Волгоград · +7 (905) 063-96-69 · klontim213@gmail.com</span>
     <nav class="nav" aria-label="Навигация в подвале">
       <a href="#services">Услуги</a>
-      <a href="#cases">Кейсы</a>
+      <a href="#calc">Цены</a>
       <a href="#contact">Контакты</a>
     </nav>
   </div>
@@ -586,6 +836,9 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:var(--bg-2)}
 
 <a class="to-top" id="to-top" href="#top" aria-label="Наверх">
   <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</a>
+<a class="wa-fab" href="https://wa.me/79050639669?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D1%8B%20%D0%B2%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D0%B8." target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.96L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2zm0 1.67a8.23 8.23 0 1 1-4.2 15.3l-.3-.18-3.12.9.94-3.04-.2-.31a8.23 8.23 0 0 1 6.88-12.67zm-3.6 4.36c-.19 0-.5.07-.76.36-.26.29-1 .98-1 2.4 0 1.4 1.02 2.76 1.16 2.95.14.19 1.97 3.01 4.78 4.22 2.33 1 2.8.8 3.31.75.5-.04 1.63-.67 1.86-1.32.23-.65.23-1.2.16-1.32-.07-.12-.26-.19-.54-.33-.29-.14-1.63-.8-1.88-.9-.25-.09-.44-.13-.62.14-.19.29-.72.9-.88 1.09-.16.19-.32.21-.6.07a7.6 7.6 0 0 1-2.2-1.36 8.3 8.3 0 0 1-1.52-1.9c-.16-.27-.02-.42.12-.56.12-.12.29-.32.43-.48.14-.16.19-.28.29-.46.09-.19.04-.35-.03-.49-.07-.14-.6-1.52-.85-2.08-.22-.5-.45-.5-.62-.5l-.6-.01z"/></svg>
 </a>
 
 <script type="module" src="./src/main.js"></script>
