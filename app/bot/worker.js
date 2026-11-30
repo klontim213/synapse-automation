@@ -1285,10 +1285,11 @@ h2{font-family:var(--font-display);font-weight:600;font-size:19px;line-height:1.
   padding:15px 14px;transition:transform .15s ease, box-shadow .15s ease;
 }
 .bcard:active{transform:scale(.98)}
-.bcard .num{font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--accent-deep);letter-spacing:-.02em}
+.bcard .num{overflow-wrap:break-word;font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--accent-deep);letter-spacing:-.02em}
 .bcard .cap{font-size:12px;color:var(--ink-2);margin-top:4px;line-height:1.45}
-.bcard.wide{grid-column:1/-1;display:flex;align-items:center;gap:13px}
-.bcard.wide .num{font-size:28px;white-space:nowrap}
+.bcard.wide{grid-column:1/-1;display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.bcard.wide>div{min-width:0;flex:1}
+.bcard.wide .num{font-size:26px;white-space:normal;overflow-wrap:break-word;line-height:1.25}
 .bcard svg{width:22px;height:22px;stroke-width:1.75;color:var(--accent-deep);flex:none}
 .bcard.hide{display:none}
 
@@ -1906,7 +1907,7 @@ function runDemo(i){
         el.className ="tstep done";
         var t = document.createElement("div");
         t.className = st.ai ?"demoline hl" :"demoline";
-        logEl.textContent += st.log +"\n";
+        logEl.textContent += st.log +"\\n";
         if(idx === steps.length - 1){
           notify("success");
           toast("Сценарий завершён");
@@ -2057,7 +2058,7 @@ export default {
 
     if (url.pathname ==="/app") {
       return new Response(MINI_APP_HTML, {
-        headers: {"Content-Type":"text/html; charset=utf-8" },
+        headers: {"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-cache" },
       });
     }
 
