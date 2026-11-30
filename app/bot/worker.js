@@ -40,7 +40,7 @@ const mainMenu = ik([
   [{ text: "📋 Мои заявки", callback_data: "myleads" }],
   [
     { text: "🌐 Сайт и калькулятор", url: SITE_URL },
-    { text: "📞 Позвонить", url: PHONE_TEL },
+    { text: "📞 Контакты", callback_data: "contacts" },
   ],
 ]);
 
@@ -243,13 +243,15 @@ async function tg(env, method, payload) {
 }
 
 async function sendMessage(env, chatId, text, extra = {}) {
-  return tg(env, "sendMessage", {
+  const r = await tg(env, "sendMessage", {
     chat_id: chatId,
     text,
     parse_mode: "HTML",
     disable_web_page_preview: true,
     ...extra,
   });
+  if (!r || !r.ok) console.error("sendMessage failed:", JSON.stringify(r).slice(0, 400));
+  return r;
 }
 
 async function answer(env, cq, text, extra = {}) {
@@ -657,6 +659,17 @@ async function handleCallback(env, cq) {
       return sendMessage(env, chatId, ANSWERS.case_3, casesMenu);
     case "faq":
       return sendMessage(env, chatId, ANSWERS.faq, backMenu);
+    case "contacts":
+      return sendMessage(
+        env,
+        chatId,
+        `📞 <b>Контакты студии ${BRAND}</b>\n\n` +
+          `Телефон: <b>${PHONE}</b> (нажмите, чтобы скопировать)\n` +
+          `Почта: ${EMAIL}\n` +
+          `Сайт: ${SITE_URL}\n\n` +
+          `Или просто напишите Тимуру через заявку — ответит в течение рабочего дня.`,
+        backMenu
+      );
     case "lead":
       return startLeadFlow(env, chatId);
     case "lead_cancel":
