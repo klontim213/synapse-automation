@@ -31,25 +31,23 @@ const ik = (rows) => ({ reply_markup: { inline_keyboard: rows } });
 
 /* ================= клавиатуры ================= */
 
-const mainMenu = ik([
-  [{ text:"Приложение Синапс34", web_app: { url: MINIAPP_URL } }],
+const mainMenu = (env) => ik([
+  [{ text:"Открыть приложение Синапс34", web_app: { url: MINIAPP_URL } }],
   [
-    { text:"Услуги", callback_data:"svc" },
-    { text:"Калькулятор", callback_data:"calc" },
+    { text:"Калькулятор выгоды", web_app: { url: MINIAPP_URL + "?tab=calc" } },
+    { text:"Демо ИИ", web_app: { url: MINIAPP_URL + "?tab=demo" } },
   ],
   [
+    { text:"Услуги и цены", callback_data:"services" },
     { text:"Кейсы", callback_data:"cases" },
-    { text:"Демо ИИ", callback_data:"demo_on" },
   ],
   [
-    { text:"FAQ", callback_data:"faq" },
+    { text:"Оставить заявку в чате", callback_data:"lead_start" },
+    { text:"Написать Тимуру", url:"tg://user?id=" + String(env.ADMIN_CHAT_ID || "") },
+  ],
+  [
     { text:"Мои заявки", callback_data:"myleads" },
-  ],
-  [{ text:"Подбор решения", callback_data:"quiz" }],
-  [{ text:"Оставить заявку", callback_data:"lead" }],
-  [
-    { text:"Сайт", url: SITE_URL },
-    { text:"Контакты", callback_data:"contacts" },
+    { text:"Безопасность и 152-ФЗ", callback_data:"security" },
   ],
 ]);
 
@@ -90,6 +88,7 @@ const WELCOME_CLIENT = (name) =>
 `<b>Здравствуйте${name ? ", " + esc(name) : ""}!</b>\n\n ` +
 `Я — бот студии <b>${BRAND}</b>. Мы автоматизируем бизнес-процессы ` +
 `и внедряем искусственный интеллект.\n\n ` +
+`<blockquote>Рабочий прототип — за 14 дней. Данные — на серверах в РФ, по 152-ФЗ.</blockquote>\n\n ` +
 `Здесь можно посмотреть услуги, прикинуть бюджет на калькуляторе, ` +
 `поиграть с демо ИИ-ассистентом и оставить заявку.`;
 
@@ -192,6 +191,20 @@ const ANSWERS = {
 `как он будет отвечать вашим клиентам.\n\n ` +
 `Спросите что-нибудь про <b>сроки</b>, <b>цены</b> или <b>возможности</b> — ` +
 `или напишите любой вопрос. Выключить демо: кнопка ниже.`,
+  security:
+`<b>Безопасность и 152-ФЗ</b>
+
+ ` +
+`• Данные клиентов храним на серверах в РФ
+ ` +
+`• Передача — только по шифрованным каналам
+ ` +
+`• Работаем по 152-ФЗ «О персональных данных», подписываем NDA до старта
+ ` +
+`• Доступ к заявкам — только у администратора студии
+
+ ` +
+`Оператор ПДн: самозанятый Фарази Т. А., ИНН 340347381067, ${EMAIL}`,
   free_text:
 `Я пока отвечаю по готовым сценариям \n ` +
 `Выберите раздел меню — или нажмите «Оставить заявку», и Тимур ответит лично.`,
@@ -257,15 +270,36 @@ async function setState(env, chatId, state) {
   await kvPut(env,"state:" + chatId, state);
 }
 
+/* ================= сетевые вызовы с таймаутом ================= */
+
+async function safeFetch(url, options = {}, timeoutMs = 8000) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: ctrl.signal });
+  } catch (err) {
+    console.error("safeFetch failed:", url.slice(0, 80), err && err.message);
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /* ================= Telegram API ================= */
 
 async function tg(env, method, payload) {
-  const res = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, {
-    method:"POST",
-    headers: {"Content-Type":"application/json" },
-    body: JSON.stringify(payload),
-  });
-  return res.json();
+  try {
+    const res = await safeFetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, {
+      method:"POST",
+      headers: {"Content-Type":"application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!res) return null;
+    return await res.json().catch(() => null);
+  } catch (err) {
+    console.error("tg error:", method, err && err.message);
+    return null;
+  }
 }
 
 /* ================= MAX (МАКС) Bot API =================
@@ -303,25 +337,32 @@ function tgKeyboardToMax(extra) {
 }
 
 async function maxApi(env, method, path, body) {
-  const res = await fetch(`${MAX_BASE(env)}${path}`, {
-    method,
-    headers: {
+  try {
+    const res = await safeFetch(`${MAX_BASE(env)}${path}`, {
+      method,
+      headers: {
 "Content-Type":"application/json",
-      Authorization: env.MAX_BOT_TOKEN,
-    },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-  const data = await res.json().catch(() => null);
-  if (!res.ok || (data && data.success === false)) {
-    console.error(`MAX API ${method} ${path} failed:`, res.status, JSON.stringify(data).slice(0, 300));
+        Authorization: env.MAX_BOT_TOKEN,
+      },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    if (!res) return null;
+    const data = await res.json().catch(() => null);
+    if (!res.ok || (data && data.success === false)) {
+      console.error(`MAX API ${method} ${path} failed:`, res.status, JSON.stringify(data).slice(0, 300));
+    }
+    return data;
+  } catch (err) {
+    console.error("maxApi error:", method, path, err && err.message);
+    return null;
   }
-  return data;
 }
 
 async function maxSend(env, chatId, text, extra = {}) {
   const userId = String(chatId).slice(4); // убрать"max:"
   const body = {
-    text: String(text).slice(0, 3900),
+    // MAX поддерживает ограниченный HTML — blockquote заменяем курсивом
+    text: String(text).replace(/<blockquote>/g,"<i>").replace(/<\/blockquote>/g,"</i>").slice(0, 3900),
     format:"html",
     notify: true,
   };
@@ -687,7 +728,7 @@ async function handleStart(env, msg, payload) {
   await logTransition(env, payload);
 
   if (isAdmin) {
-    await sendMessage(env, chatId, WELCOME_ADMIN, mainMenu);
+    await sendMessage(env, chatId, WELCOME_ADMIN, mainMenu(env));
     return;
   }
 
@@ -696,7 +737,7 @@ async function handleStart(env, msg, payload) {
     env,
     chatId,
     isNew ? WELCOME_CLIENT(name) : WELCOME_BACK(name),
-    mainMenu
+    mainMenu(env)
   );
 
   if (isNew) {
@@ -897,10 +938,11 @@ async function handleCallback(env, cq) {
   switch (data) {
     case"home":
       await setState(env, chatId, {});
-      return sendMessage(env, chatId, WELCOME_CLIENT(cq.from.first_name ||""), mainMenu);
+      return sendMessage(env, chatId, WELCOME_CLIENT(cq.from.first_name ||""), mainMenu(env));
     case"quiz":
       return sendMessage(env, chatId, QUIZ.text, ik(QUIZ.options));
     case"svc":
+    case"services":
       return sendMessage(env, chatId, ANSWERS.svc, servicesMenu);
     case"svc_bots":
       return sendMessage(env, chatId, ANSWERS.svc_bots, backMenu);
@@ -922,6 +964,8 @@ async function handleCallback(env, cq) {
       return sendMessage(env, chatId, ANSWERS.case_3, casesMenu);
     case"faq":
       return sendMessage(env, chatId, ANSWERS.faq, backMenu);
+    case"security":
+      return sendMessage(env, chatId, ANSWERS.security, backMenu);
     case"contacts":
       return sendMessage(
         env,
@@ -934,10 +978,12 @@ async function handleCallback(env, cq) {
         backMenu
       );
     case"lead":
+    case"lead_start":
+    case"audit":
       return startLeadFlow(env, chatId);
     case"lead_cancel":
       await setState(env, chatId, {});
-      return sendMessage(env, chatId, ANSWERS.lead_cancelled, mainMenu);
+      return sendMessage(env, chatId, ANSWERS.lead_cancelled, mainMenu(env));
     case"myleads":
       return showMyLeads(env, chatId);
     case"demo_on":
@@ -950,7 +996,7 @@ async function handleCallback(env, cq) {
       );
     case"demo_off":
       await setState(env, chatId, {});
-      return sendMessage(env, chatId,`Демо-режим выключен. Главное меню`, mainMenu);
+      return sendMessage(env, chatId,`Демо-режим выключен. Главное меню`, mainMenu(env));
     default:
       return null;
   }
@@ -980,10 +1026,30 @@ async function handleText(env, msg) {
     return cmdBroadcast(env, chatId, body);
   }
   if (text.startsWith("/menu") || text.startsWith("/start")) {
-    return sendMessage(env, chatId, WELCOME_CLIENT(msg.from.first_name ||""), mainMenu);
+    return sendMessage(env, chatId, WELCOME_CLIENT(msg.from.first_name ||""), mainMenu(env));
   }
   if (text.startsWith("/help")) {
     return sendMessage(env, chatId, HELP_TEXT, ik([[{ text:"Меню", callback_data:"home" }]]));
+  }
+  if (text.startsWith("/services")) {
+    return sendMessage(env, chatId, ANSWERS.svc, servicesMenu);
+  }
+  if (text.startsWith("/cases")) {
+    return sendMessage(env, chatId, ANSWERS.cases, casesMenu);
+  }
+  if (text.startsWith("/audit")) {
+    return startLeadFlow(env, chatId);
+  }
+  if (text.startsWith("/contacts")) {
+    return sendMessage(
+      env,
+      chatId,
+`<b>Контакты Тимура</b>\n\n ` +
+`Телефон: <b>${PHONE}</b>\n ` +
+`Почта: ${EMAIL}\n ` +
+`Сайт: ${SITE_URL}`,
+      backMenu
+    );
   }
 
   const state = await getState(env, chatId);
@@ -1007,7 +1073,28 @@ async function handleText(env, msg) {
   const qr = quickReply(text);
   if (qr) return sendMessage(env, chatId, qr.text, qr.menu);
 
-  return sendMessage(env, chatId, ANSWERS.free_text, mainMenu);
+  // свободный текст в MAX — это лид: пересылаем Тимуру и даём прямые контакты
+  if (isMaxId(chatId) && env.ADMIN_CHAT_ID) {
+    const u = msg.from || {};
+    const profile = u.username ? "@" + u.username : "id " + String(u.id || "").replace("max", "");
+    await tg(env,"sendMessage", {
+      chat_id: env.ADMIN_CHAT_ID,
+      text:
+`<b>[Лид из MAX]</b>\n` +
+`От: ${esc(u.first_name ||"Клиент")} (${esc(profile)})\n` +
+`Текст: ${esc(text).slice(0, 1500)}`,
+      parse_mode:"HTML",
+    });
+    return sendMessage(
+      env,
+      chatId,
+`Спасибо за обращение! Я передал ваше сообщение Тимуру — он ответит в течение рабочего дня.\n\n` +
+`Если удобнее напрямую: <b>${PHONE}</b> · ${EMAIL}`,
+      mainMenu(env)
+    );
+  }
+
+  return sendMessage(env, chatId, ANSWERS.free_text, mainMenu(env));
 }
 
 async function handleTelegramUpdate(env, update) {
@@ -1676,6 +1763,12 @@ $all(".navbtn").forEach(function(b){
 $("#goCalc").addEventListener("click", function(){ haptic("medium"); showTab("calc"); });
 $("#goDemo").addEventListener("click", function(){ haptic("medium"); showTab("demo"); });
 
+// прямые ссылки из бота: /app?tab=calc, /app?tab=demo, /app?tab=form
+try{
+  var initialTab = new URLSearchParams(location.search).get("tab");
+  if(initialTab && document.getElementById("tab-" + initialTab)) showTab(initialTab);
+}catch(e){}
+
 /* ---------- автозаполнение из мессенджера ---------- */
 try{
   var u = null;
@@ -1888,6 +1981,7 @@ form.addEventListener("submit", function(e){
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    try {
 
     if (request.method ==="OPTIONS") {
       return new Response(null, { status: 204, headers: CORS });
@@ -1899,6 +1993,46 @@ export default {
     if (missing.length) {
       const body = { ok: false, error:"Не заданы секреты:" + missing.join(",") };
       return Response.json(body, { status: 500 });
+    }
+
+    // защищённая одноразовая настройка: вебхуки, команды, кнопка меню
+    if (url.pathname ==="/setup") {
+      const key = url.searchParams.get("key") ||"";
+      if (!env.SETUP_KEY || key !== env.SETUP_KEY) {
+        return Response.json({ ok: false, error:"Нужен ?key=..., совпадающий с секретом SETUP_KEY" }, { status: 403 });
+      }
+      const base = url.origin;
+      const results = {};
+      results.tg_webhook = await tg(env,"setWebhook", {
+        url: base + "/tg",
+        allowed_updates: ["message", "callback_query"],
+        drop_pending_updates: false,
+      });
+      results.tg_commands = await tg(env,"setMyCommands", {
+        commands: [
+          { command:"start", description:"Главное меню" },
+          { command:"services", description:"Услуги и цены" },
+          { command:"cases", description:"Кейсы в цифрах" },
+          { command:"audit", description:"Записаться на аудит" },
+          { command:"contacts", description:"Контакты Тимура" },
+          { command:"help", description:"Что умеет бот" },
+        ],
+      });
+      results.tg_menu_button = await tg(env,"setChatMenuButton", {
+        menu_button: { type:"web_app", text:"Синапс34", web_app: { url: MINIAPP_URL } },
+      });
+      if (env.MAX_BOT_TOKEN) {
+        const r = await safeFetch("https://platform-api.max.ru/subscriptions", {
+          method:"POST",
+          headers: {"Content-Type":"application/json", Authorization: env.MAX_BOT_TOKEN },
+          body: JSON.stringify({
+            url: base + "/max",
+            update_types: ["bot_started", "message_created", "message_callback"],
+          }),
+        });
+        results.max_webhook = r ? await r.json().catch(() => null) : null;
+      }
+      return Response.json({ ok: true, results });
     }
 
     if (url.pathname ==="/tg" && request.method ==="POST") {
@@ -1951,5 +2085,14 @@ export default {
     return new Response("Синапс34: бот жив. POST — заявка с сайта, /tg — вебхук Telegram.", {
       status: 200,
     });
+
+    } catch (err) {
+      // Вебхукам всегда отвечаем 200 — иначе мессенджеры устраивают retry-шторм
+      console.error("worker fetch error:", err && (err.stack || err.message));
+      if (url.pathname ==="/tg" || url.pathname ==="/max") {
+        return new Response("OK", { status: 200 });
+      }
+      return Response.json({ ok: false, error:"Внутренняя ошибка" }, { status: 500, headers: CORS });
+    }
   },
 };
