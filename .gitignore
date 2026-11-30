@@ -1,0 +1,16 @@
+# Секреты и локальное окружение
+.env
+.env.*
+*.secret
+*.pem
+*.key
+
+# Зависимости и сборки
+node_modules/
+dist/
+.wrangler/
+
+# Системное
+.DS_Store
+Thumbs.db
+*.log
