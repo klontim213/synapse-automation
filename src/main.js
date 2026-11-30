@@ -28,6 +28,12 @@ const onScroll = () => {
 addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
+/* старт строго сверху: без якоря в адресной строке сбрасываем позицию скролла */
+if (!location.hash) {
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  window.scrollTo(0, 0);
+}
+
 /* ---------- мобильное меню ---------- */
 const burger = $("#burger");
 const menu = $("#mobile-menu");
