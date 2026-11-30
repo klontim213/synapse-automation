@@ -797,6 +797,7 @@ async function cmdStats(env, chatId) {
     max:"Переход из MAX",
     site_form_lead:"Форма на сайте",
     miniapp:"Мини-приложение",
+    site_max:"Сайт → MAX",
   };
   const rows = Object.entries(t)
     .filter(([k]) => k !=="__total")
@@ -2054,6 +2055,19 @@ export default {
         }
       }
       return Response.json({ ok: true });
+    }
+
+    // отслеживаемый переход с сайта в MAX: счётчик + редирект
+    if (url.pathname ==="/go/max") {
+      try {
+        const t = (await kvGet(env,"transitions", {})) || {};
+        t.site_max = (t.site_max || 0) + 1;
+        t.__total = (t.__total || 0) + 1;
+        await kvPut(env,"transitions", t);
+      } catch (err) {
+        console.error("go/max counter:", err && err.message);
+      }
+      return Response.redirect("https://max.ru/se15223537_bot", 302);
     }
 
     if (url.pathname ==="/app") {
